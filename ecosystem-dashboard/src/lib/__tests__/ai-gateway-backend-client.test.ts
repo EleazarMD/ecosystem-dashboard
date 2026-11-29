@@ -21,7 +21,7 @@ global.WebSocket = jest.fn().mockImplementation(() => ({
   send: jest.fn(),
   close: jest.fn(),
   readyState: WebSocket.OPEN
-}));
+})) as unknown as typeof WebSocket;
 
 // Mock fetch
 global.fetch = jest.fn();
@@ -198,7 +198,7 @@ describe('AI Gateway Backend Client', () => {
         readyState: WebSocket.OPEN
       };
 
-      (WebSocket as jest.Mock).mockImplementation(() => mockWs);
+      (WebSocket as unknown as jest.Mock).mockImplementation(() => mockWs);
 
       renderHook(() => useAIGatewayBackend());
 
@@ -217,7 +217,7 @@ describe('AI Gateway Backend Client', () => {
         readyState: WebSocket.CLOSED
       };
 
-      (WebSocket as jest.Mock).mockImplementation(() => mockWs);
+      (WebSocket as unknown as jest.Mock).mockImplementation(() => mockWs);
 
       renderHook(() => useAIGatewayBackend());
 

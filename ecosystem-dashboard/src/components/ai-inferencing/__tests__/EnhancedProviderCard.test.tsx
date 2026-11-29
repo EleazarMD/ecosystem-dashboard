@@ -12,7 +12,7 @@ import { ChakraProvider } from '@chakra-ui/react';
 import { useSemanticToken } from '@/hooks/useSemanticToken';
 import { useAdaptiveGlass } from '@/hooks/useAdaptiveGlass';
 import { EnhancedProviderCard } from '../EnhancedProviderCard';
-import { Provider } from '../../lib/ai-gateway-backend-client';
+import { Provider } from '../../../lib/ai-gateway-backend-client';
 
 const mockProvider: Provider = {
   id: 'test-provider-1',
