@@ -55,7 +55,8 @@ export const generateMockStatus = (): AIGatewayStatus => {
   return {
     isOnline: true,
     version: '2.1.0',
-    uptime: 1209600, // 2 weeks in seconds
+    uptime: '14d',
+    uptimeSeconds: 1209600, // 2 weeks in seconds
     requestRate: 42.7,
     models: 4,
     lastUpdated: new Date(Date.now() - 60000) // 1 minute ago

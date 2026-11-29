@@ -9,11 +9,22 @@
  */
 
 // Mock HomelabAIAgentClient for now to avoid module resolution issues
+interface MockGenerateResponse {
+  content?: string;
+  message?: string;
+  intent?: string;
+  confidence?: number;
+  parameters?: Record<string, any>;
+  actions?: any[];
+  followUpQuestions?: string[];
+  context?: Record<string, any>;
+}
+
 class MockHomelabAIAgentClient {
   constructor(config: any) {}
   async initialize() { return true; }
   async registerAgent(metadata: any) { return { success: true }; }
-  async generate(prompt: string, options: any) { 
+  async generate(prompt: string, options: any): Promise<MockGenerateResponse> { 
     return { content: 'Mock response', confidence: 0.8 }; 
   }
   on(event: string, callback: Function) {}

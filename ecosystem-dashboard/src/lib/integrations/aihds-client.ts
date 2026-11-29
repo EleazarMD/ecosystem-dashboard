@@ -362,7 +362,7 @@ export class AIHDSClient {
     const config: RequestInit = {
       method,
       headers,
-      timeout: this.config.timeout,
+      signal: this.config.timeout ? AbortSignal.timeout(this.config.timeout) : undefined,
     };
 
     if (body && method !== 'GET') {

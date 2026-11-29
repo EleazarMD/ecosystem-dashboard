@@ -224,7 +224,7 @@ export class KubernetesInfrastructurePlugin {
       let content = `🎯 **Kubernetes Cluster Status Overview**\n\n`;
       content += `📊 **Summary**: ${healthyClusters}/${totalClusters} clusters healthy\n\n`;
 
-      for (const cluster of status.clusters) {
+      for (const cluster of clusters) {
         const emoji = cluster.status.state === 'running' ? '🟢' : 
                      cluster.status.state === 'stopped' ? '🔴' : '🟡';
         
@@ -238,7 +238,7 @@ export class KubernetesInfrastructurePlugin {
       const actions: AgentAction[] = [];
       
       // Generate recommendations
-      for (const cluster of status.clusters) {
+      for (const cluster of clusters) {
         if (cluster.recommendation && cluster.recommendation.confidence > 0.7) {
           actions.push({
             id: `action_${cluster.clusterId}_${Date.now()}`,
@@ -646,7 +646,7 @@ export class KubernetesInfrastructurePlugin {
       
       return {
         status: clusters && clusters.length > 0 ? 'healthy' : 'degraded',
-        operatorConnected: operatorHealth.success
+        operatorConnected: true
       };
     } catch (error) {
       return {

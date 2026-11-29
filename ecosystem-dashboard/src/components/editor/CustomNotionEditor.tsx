@@ -676,7 +676,7 @@ export function CustomNotionEditor({
 
         {block.type === 'callout' && (
           <HStack spacing={2} align="start">
-            <Text fontSize="xl">{typeof block.properties.icon === 'object' && block.properties.icon?.emoji ? block.properties.icon.emoji : (block.properties.icon || '💡')}</Text>
+            <Text fontSize="xl">{typeof block.properties.icon === 'string' ? block.properties.icon : ((block.properties.icon as { emoji?: string } | null)?.emoji || '💡')}</Text>
             <Box flex={1}>
               <CustomTextEditor
                 content={block.content}

@@ -38,6 +38,7 @@ export type Platform =
   | 'macos'
   | 'linux'
   | 'windows'
+  | 'desktop'
   | 'service';
 
 export type AuthMethod =
