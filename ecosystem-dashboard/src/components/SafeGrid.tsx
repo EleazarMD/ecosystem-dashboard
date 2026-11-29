@@ -1,8 +1,8 @@
 import React, { ReactNode } from 'react';
-import { Grid as MuiGrid, GridProps } from '@mui/material';
+import { GridLegacy as MuiGrid, GridLegacyProps } from '@mui/material';
 import { createSafeGrid } from '@/lib/grid-fix';
 
-interface SafeGridProps extends GridProps {
+interface SafeGridProps extends GridLegacyProps {
   children?: ReactNode;
 }
 

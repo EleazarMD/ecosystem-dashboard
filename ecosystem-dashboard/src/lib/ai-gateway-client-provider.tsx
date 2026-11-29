@@ -35,6 +35,15 @@ export interface HealthStatus {
   status: 'healthy' | 'unhealthy' | 'degraded';
   timestamp: string;
   version: string;
+  service?: string;
+  uptime?: number;
+  services?: any[];
+}
+
+export interface Model {
+  id: string;
+  provider?: string;
+  owned_by?: string;
 }
 
 // Context interface
@@ -49,6 +58,15 @@ interface AIGatewayClientContextType {
   sendChatCompletion: (request: ChatCompletionRequest) => Promise<ChatCompletionResponse>;
   getHealth: () => Promise<HealthStatus>;
   clearError: () => void;
+
+  healthStatus: HealthStatus | null;
+  lastHealthCheck: Date | null;
+  models: Model[];
+  isLoadingModels: boolean;
+  connect: () => Promise<void>;
+  disconnect: () => void;
+  refreshHealth: () => Promise<void>;
+  refreshModels: () => Promise<void>;
 }
 
 // Create context
@@ -77,6 +95,10 @@ export function AIGatewayClientProvider({
   const [connectionState, setConnectionState] = useState<ConnectionState>(ConnectionState.DISCONNECTED);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [healthStatus, setHealthStatus] = useState<HealthStatus | null>(null);
+  const [lastHealthCheck, setLastHealthCheck] = useState<Date | null>(null);
+  const [models, setModels] = useState<Model[]>([]);
+  const [isLoadingModels, setIsLoadingModels] = useState(false);
 
   // Initialize connection
   useEffect(() => {
@@ -151,8 +173,54 @@ export function AIGatewayClientProvider({
     return {
       status: data.status === 'healthy' ? 'healthy' : 'unhealthy',
       timestamp: data.timestamp,
-      version: data.upstream?.version || 'unknown'
+      version: data.upstream?.version || 'unknown',
+      service: data.upstream?.service ?? data.service,
+      uptime: data.upstream?.uptime ?? data.uptime,
+      services: data.upstream?.services ?? data.services
     };
+  };
+
+  const refreshHealth = async (): Promise<void> => {
+    try {
+      const health = await getHealth();
+      setHealthStatus(health);
+      setIsConnected(health.status === 'healthy');
+      setConnectionState(health.status === 'healthy' ? ConnectionState.CONNECTED : ConnectionState.FAILED);
+      setError(null);
+    } catch (err) {
+      setHealthStatus(null);
+      setIsConnected(false);
+      setConnectionState(ConnectionState.FAILED);
+      setError(err instanceof Error ? err.message : 'Health check failed');
+    } finally {
+      setLastHealthCheck(new Date());
+    }
+  };
+
+  const refreshModels = async (): Promise<void> => {
+    setIsLoadingModels(true);
+    try {
+      const response = await fetch('/api/ai-gateway/status');
+      if (!response.ok) {
+        throw new Error(`Status request failed: ${response.status}`);
+      }
+      const data = await response.json();
+      setModels(Array.isArray(data.models) ? data.models : []);
+    } catch (err) {
+      setModels([]);
+    } finally {
+      setIsLoadingModels(false);
+    }
+  };
+
+  const connect = async (): Promise<void> => {
+    setConnectionState(ConnectionState.CONNECTING);
+    await refreshHealth();
+  };
+
+  const disconnect = () => {
+    setIsConnected(false);
+    setConnectionState(ConnectionState.DISCONNECTED);
   };
 
   // Clear error
@@ -169,7 +237,15 @@ export function AIGatewayClientProvider({
     
     sendChatCompletion,
     getHealth,
-    clearError
+    clearError,
+    healthStatus,
+    lastHealthCheck,
+    models,
+    isLoadingModels,
+    connect,
+    disconnect,
+    refreshHealth,
+    refreshModels
   };
 
   return (
