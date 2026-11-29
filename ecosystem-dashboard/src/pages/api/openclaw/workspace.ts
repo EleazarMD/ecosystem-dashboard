@@ -33,7 +33,8 @@ interface WorkspaceOperation {
     | 'search_pages'
     | 'append_blocks'
     | 'create_database'
-    | 'get_or_create_workspace';
+    | 'get_or_create_workspace'
+    | 'add_image';
   workspace_id?: string;
   page_id?: string;
   user_id?: string;
@@ -514,7 +515,7 @@ async function handler(
         if (settings) updates.settings = settings;
         if (icon) {
           const existingWs = await workspaceService.getWorkspace(op.workspace_id);
-          updates.settings = { ...existingWs?.settings, icon };
+          updates.settings = { ...existingWs?.workspace?.settings, icon };
         }
 
         const updatedWorkspace = await workspaceService.updateWorkspace(op.workspace_id, updates);

@@ -21,7 +21,7 @@ import {
   TabPanel,
 } from '@chakra-ui/react';
 import { FiFileText, FiGlobe, FiExternalLink, FiClock, FiUser } from 'react-icons/fi';
-import type { Citation } from '../../../pages/api/workspace-ai/search-dual';
+import type { Citation } from './WorkspaceAI';
 import { useSemanticToken } from '@/hooks/useSemanticToken';
 
 interface DualSearchResultsProps {

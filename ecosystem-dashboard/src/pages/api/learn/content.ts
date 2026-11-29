@@ -8,7 +8,7 @@ import type { LearnAgeBand } from '@/domains/learning/shared/phase1-content';
 interface PublicLearnContentItem {
   id: string;
   version: number;
-  subject: 'math' | 'reading';
+  subject: 'math' | 'reading' | 'analytical' | 'science' | 'writing';
   skillCode: string;
   analyticalTags: string[];
   type: 'problem' | 'question';

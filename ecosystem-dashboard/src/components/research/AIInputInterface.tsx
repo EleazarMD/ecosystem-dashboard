@@ -157,7 +157,10 @@ export default function AIInputInterface({
     onAudioResponse: (audioData) => {
       // Play audio response
       try {
-        const audioBlob = new Blob([Uint8Array.from(atob(audioData), c => c.charCodeAt(0))], { type: 'audio/wav' });
+        const audioBytes = typeof audioData === 'string'
+          ? Uint8Array.from(atob(audioData), c => c.charCodeAt(0))
+          : new Uint8Array(audioData);
+        const audioBlob = new Blob([audioBytes], { type: 'audio/wav' });
         const audioUrl = URL.createObjectURL(audioBlob);
         const audio = new Audio(audioUrl);
         audio.play();

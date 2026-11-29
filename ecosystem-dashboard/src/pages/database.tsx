@@ -142,7 +142,7 @@ export default function DatabasePage() {
             label: 'title',
             value: 'pagerank',
             group: 'memory',
-            [NeoVis.NEOVIS_ADVANCED_CONFIG]: {
+            [(window as any).NeoVis.NEOVIS_ADVANCED_CONFIG]: {
               function: {
                 title: (node: any) => node.properties.title || node.properties.id || 'Memory Node'
               }

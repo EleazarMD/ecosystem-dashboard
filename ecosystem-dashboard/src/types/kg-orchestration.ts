@@ -96,6 +96,7 @@ export interface RawOrchestratorResponse {
     evidence?: any[];
     recommendations?: any[];
     agentsUsed?: string[];
+    executionPlan?: any;
   };
   answer?: string;
   summary?: string;

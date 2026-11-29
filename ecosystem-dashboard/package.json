@@ -175,6 +175,7 @@
     "three": "^0.179.1",
     "uuid": "^11.1.0",
     "web-push": "^3.6.7",
+    "webmidi": "^3.3.1",
     "winston": "^3.17.0"
   },
   "devDependencies": {
