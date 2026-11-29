@@ -7,6 +7,11 @@
  */
 
 import { renderHook, act } from '@testing-library/react';
+
+const flushUpdates = () =>
+  act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
 import { useAIGatewayBackend } from '../../lib/ai-gateway-backend-client';
 
 // Mock WebSocket for integration testing
@@ -128,10 +133,10 @@ describe('AI Gateway Backend Integration', () => {
           json: () => Promise.resolve({ status: 'healthy' })
         });
 
-      const { result, waitForNextUpdate } = renderHook(() => useAIGatewayBackend());
+      const { result } = renderHook(() => useAIGatewayBackend());
 
       // Wait for initial data load
-      await waitForNextUpdate();
+      await flushUpdates();
 
       expect(result.current.providers).toEqual(mockProviders);
       expect(result.current.isConnected).toBe(true);
@@ -140,10 +145,10 @@ describe('AI Gateway Backend Integration', () => {
     });
 
     it('should handle real-time provider updates via WebSocket', async () => {
-      const { result, waitForNextUpdate } = renderHook(() => useAIGatewayBackend());
+      const { result } = renderHook(() => useAIGatewayBackend());
 
       // Wait for initial connection
-      await waitForNextUpdate();
+      await flushUpdates();
 
       // Simulate WebSocket message for provider update
       const wsInstance = (WebSocket as any).mock.instances[0] as MockWebSocket;
@@ -167,9 +172,9 @@ describe('AI Gateway Backend Integration', () => {
     });
 
     it('should handle WebSocket reconnection on connection loss', async () => {
-      const { result, waitForNextUpdate } = renderHook(() => useAIGatewayBackend());
+      const { result } = renderHook(() => useAIGatewayBackend());
 
-      await waitForNextUpdate();
+      await flushUpdates();
 
       const wsInstance = (WebSocket as any).mock.instances[0] as MockWebSocket;
       
@@ -179,7 +184,7 @@ describe('AI Gateway Backend Integration', () => {
       });
 
       // Should attempt reconnection
-      await waitForNextUpdate();
+      await flushUpdates();
 
       expect(WebSocket).toHaveBeenCalledTimes(2);
     });
@@ -209,9 +214,9 @@ describe('AI Gateway Backend Integration', () => {
         json: () => Promise.resolve(createdProvider)
       });
 
-      const { result, waitForNextUpdate } = renderHook(() => useAIGatewayBackend());
+      const { result } = renderHook(() => useAIGatewayBackend());
 
-      await waitForNextUpdate();
+      await flushUpdates();
 
       await act(async () => {
         const created = await result.current.createProvider(newProvider);
@@ -230,9 +235,9 @@ describe('AI Gateway Backend Integration', () => {
     it('should handle API errors gracefully', async () => {
       mockFetch.mockRejectedValueOnce(new Error('API Error'));
 
-      const { result, waitForNextUpdate } = renderHook(() => useAIGatewayBackend());
+      const { result } = renderHook(() => useAIGatewayBackend());
 
-      await waitForNextUpdate();
+      await flushUpdates();
 
       await expect(
         result.current.createProvider({
@@ -263,9 +268,9 @@ describe('AI Gateway Backend Integration', () => {
         json: () => Promise.resolve(config)
       });
 
-      const { result, waitForNextUpdate } = renderHook(() => useAIGatewayBackend());
+      const { result } = renderHook(() => useAIGatewayBackend());
 
-      await waitForNextUpdate();
+      await flushUpdates();
 
       await act(async () => {
         await result.current.updateGlobalConfig(config);
@@ -294,9 +299,9 @@ describe('AI Gateway Backend Integration', () => {
         json: () => Promise.resolve(healthData)
       });
 
-      const { result, waitForNextUpdate } = renderHook(() => useAIGatewayBackend());
+      const { result } = renderHook(() => useAIGatewayBackend());
 
-      await waitForNextUpdate();
+      await flushUpdates();
 
       await act(async () => {
         const health = await result.current.checkProviderHealth('provider-1');
@@ -314,9 +319,9 @@ describe('AI Gateway Backend Integration', () => {
     it('should handle network failures gracefully', async () => {
       mockFetch.mockRejectedValue(new Error('Network failure'));
 
-      const { result, waitForNextUpdate } = renderHook(() => useAIGatewayBackend());
+      const { result } = renderHook(() => useAIGatewayBackend());
 
-      await waitForNextUpdate();
+      await flushUpdates();
 
       expect(result.current.error).toBe('Network failure');
       expect(result.current.isLoading).toBe(false);
@@ -333,9 +338,9 @@ describe('AI Gateway Backend Integration', () => {
           json: () => Promise.resolve(mockProviders)
         });
 
-      const { result, waitForNextUpdate } = renderHook(() => useAIGatewayBackend());
+      const { result } = renderHook(() => useAIGatewayBackend());
 
-      await waitForNextUpdate();
+      await flushUpdates();
 
       // Should have error initially
       expect(result.current.error).toBe('Network failure');
