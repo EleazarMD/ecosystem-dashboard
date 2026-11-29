@@ -72,6 +72,7 @@ export default function WorkspacePageExample() {
       <Box h="calc(100vh - 60px)" overflow="hidden">
         <WorkspacePageView
           pageId="example-page-123"
+          workspaceId="example-workspace"
           pageTitle={pageTitle}
           initialBlocks={blocks}
           onTitleChange={handleTitleChange}

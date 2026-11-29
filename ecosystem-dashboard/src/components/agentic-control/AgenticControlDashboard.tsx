@@ -26,7 +26,7 @@ import { MCPServerStatus } from './MCPServerStatus';
 
 // Import custom hooks
 import { useAgentState } from './hooks/useAgentState';
-import { useAgentMessaging } from './hooks/useAgentMessaging';
+import { useAgentMessaging } from '@/hooks/useAgentMessaging';
 import { useRightPanel } from '@/contexts/RightPanelContext';
 
 // Import voice interface

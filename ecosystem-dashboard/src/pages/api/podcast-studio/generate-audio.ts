@@ -339,7 +339,7 @@ async function loadAudioFile(filePath: string, volume: number = 1.0): Promise<Bu
     // Convert MP3 to WAV with ffmpeg (mono, 24kHz to match TTS output)
     await execAsync(`ffmpeg -i "${tempMp3}" -ar 24000 -ac 1 -acodec pcm_s16le "${tempWav}" -y`, { timeout: 30000 });
     
-    let wavBuffer = fs.readFileSync(tempWav);
+    let wavBuffer: Buffer = fs.readFileSync(tempWav);
     console.log(`✅ Converted to WAV: ${wavBuffer.length} bytes`);
     
     // Clean up temp files

@@ -45,6 +45,7 @@ interface PodcastEpisode {
   title?: string;
   subtitle?: string;
   excerpt?: string;
+  errorDetails?: string;
 }
 
 interface PodcastLibraryProps {
