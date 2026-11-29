@@ -28,7 +28,6 @@
     "**/*.tsx"
   ],
   "exclude": [
-    "node_modules",
-    "src/archive"
+    "node_modules"
   ]
 }
