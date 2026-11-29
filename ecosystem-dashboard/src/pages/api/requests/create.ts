@@ -81,10 +81,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       user.id,
       'service_request',
       {
-        serviceName,
-        servicePath,
-        reason,
-        requestId: result.rows[0].id,
+        service: serviceName,
+        path: servicePath,
+        content: reason,
+        metadata: { requestId: result.rows[0].id },
       }
     );
 

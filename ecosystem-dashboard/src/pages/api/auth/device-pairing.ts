@@ -184,6 +184,11 @@ async function handleExchange(req: NextApiRequest, res: NextApiResponse, clientN
 
   const pairing = result.rows[0];
   const userId = pairing.user_id;
+  const userResult = await pool.query(
+    'SELECT email, name FROM users WHERE id = $1',
+    [userId]
+  );
+  const pairedUser = userResult.rows[0] || {};
   const clientId = `Atlas-${crypto.randomUUID().slice(0, 8)}`;
   const name = clientName || 'Atlas-IDE';
 
@@ -203,21 +208,34 @@ async function handleExchange(req: NextApiRequest, res: NextApiResponse, clientN
   );
 
   // Issue unified JWT tokens
-  const config = { ...DEFAULT_ISSUER_CONFIG, secret: JWT_SECRET };
+  const config = {
+    issuer: DEFAULT_ISSUER_CONFIG.issuer!,
+    secret: JWT_SECRET,
+    accessTokenTTL: DEFAULT_ISSUER_CONFIG.accessTokenTTL!,
+    refreshTokenTTL: DEFAULT_ISSUER_CONFIG.refreshTokenTTL!,
+  };
   const accessToken = issueAccessToken({
+    sub: userId,
     userId,
+    email: pairedUser.email || '',
+    name: pairedUser.name || '',
     tenantId: undefined,
     clientType: 'atlas',
     clientId,
     platform: 'desktop',
+    authMethod: 'device-pairing',
   }, config);
 
   const refreshToken = issueRefreshToken({
+    sub: userId,
     userId,
+    email: pairedUser.email || '',
+    name: pairedUser.name || '',
     tenantId: undefined,
     clientType: 'atlas',
     clientId,
     platform: 'desktop',
+    authMethod: 'device-pairing',
   }, config);
 
   return res.status(200).json({

@@ -251,7 +251,7 @@ export default function CompanionCognitionPage() {
         setDomainStats(domainsData);
         
         // Calculate attention metrics from domain distribution
-        const totalFacts = Object.values(domainsData).reduce((sum: number, domain: any) => sum + (domain.count || 0), 0);
+        const totalFacts = Object.values(domainsData).reduce<number>((sum, domain: any) => sum + (domain.count || 0), 0);
         const focusDomains: Record<string, number> = {};
         Object.entries(domainsData).forEach(([domain, stats]: [string, any]) => {
           focusDomains[domain] = (stats.count / totalFacts) * 100;

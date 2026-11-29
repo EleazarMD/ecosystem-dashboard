@@ -54,6 +54,7 @@ export const generateMockMetrics = (): AIMetrics => {
 export const generateMockStatus = (): AIGatewayStatus => {
   return {
     isOnline: true,
+    status: 'online',
     version: '2.1.0',
     uptime: '14d',
     uptimeSeconds: 1209600, // 2 weeks in seconds

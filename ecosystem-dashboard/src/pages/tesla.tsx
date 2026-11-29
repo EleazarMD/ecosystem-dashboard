@@ -711,6 +711,8 @@ export default function TeslaDashboard() {
   const [currentToolCall, setCurrentToolCall] = useState<{
     name: string;
     args?: Record<string, unknown>;
+    status?: string;
+    latencyMs?: number;
   } | null>(null);
   const [isThinkingExpanded, setIsThinkingExpanded] = useState(false);
   const [validationResult, setValidationResult] = useState<'confirmed'|'corrected'|'enriched'|'direct'|'failed'|null>(null);

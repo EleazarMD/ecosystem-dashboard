@@ -251,7 +251,10 @@ export class KubernetesInfrastructurePlugin {
               confidence: cluster.recommendation.confidence
             },
             confidence: cluster.recommendation.confidence,
-            estimatedImpact: cluster.recommendation.estimatedImpact,
+            estimatedImpact: {
+              performance: cluster.recommendation.estimatedImpact.performanceImprovement,
+              cost: cluster.recommendation.estimatedImpact.costReduction,
+            },
             requiresConfirmation: cluster.recommendation.action !== 'maintain',
             autoExecutable: cluster.recommendation.confidence > 0.9
           });

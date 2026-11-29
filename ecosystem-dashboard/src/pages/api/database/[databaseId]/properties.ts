@@ -21,7 +21,7 @@ export default async function handler(
             }
 
             // Validate type
-            const validTypes: PropertyType[] = ['text', 'number', 'select', 'multi_select', 'date', 'person', 'checkbox', 'url', 'email', 'phone', 'formula', 'relation', 'rollup', 'created_time', 'created_by', 'last_edited_time', 'last_edited_by'];
+            const validTypes: PropertyType[] = ['rich_text', 'number', 'select', 'multi_select', 'date', 'people', 'checkbox', 'url', 'email', 'phone_number', 'formula', 'relation', 'rollup', 'created_time', 'created_by', 'last_edited_time', 'last_edited_by'];
             if (!validTypes.includes(type as PropertyType)) {
                 return res.status(400).json({ error: `Invalid property type: ${type}` });
             }

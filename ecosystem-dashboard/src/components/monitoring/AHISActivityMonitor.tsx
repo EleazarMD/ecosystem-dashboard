@@ -18,7 +18,7 @@ import {
 } from '@chakra-ui/react';
 import { DeleteIcon, InfoIcon, WarningIcon, CheckCircleIcon, RepeatIcon } from '@chakra-ui/icons';
 import { useWebSocket } from '@/lib/websocket';
-import { AHISRequestData, AHISResponseData } from '@/lib/browser-ahis-client'; 
+import type { AHISRequestData, AHISResponseData } from '@/lib/browser-mcp-client';
 import { formatDistanceToNow } from 'date-fns';
 import { useAHISClient } from '@/lib/ahis-client-provider';
 import { useSemanticToken } from '@/hooks/useSemanticToken';
