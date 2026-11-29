@@ -22,13 +22,14 @@ import {
   Modal, ModalOverlay, ModalContent, ModalHeader, ModalBody, ModalFooter, ModalCloseButton,
   Alert, AlertIcon, AlertTitle, AlertDescription,
   Skeleton, SkeletonText, Flex, Spacer, Avatar, AvatarGroup,
-  useColorModeValue, keyframes,
+  useColorModeValue, InputGroup, InputLeftElement,
 } from '@chakra-ui/react';
+import { keyframes } from '@emotion/react';
 import {
   FiZap, FiRefreshCw, FiSearch, FiFilter, FiTrendingUp, FiActivity,
-  FiTarget, FiLayers, FiBrain, FiClock, FiCheckCircle, FiXCircle,
+  FiTarget, FiLayers, FiCpu, FiClock, FiCheckCircle, FiXCircle,
   FiChevronDown, FiChevronUp, FiMaximize2, FiMinimize2, FiPlay,
-  FiLightbulb, FiBarChart2, FiPieChart, FiList, FiGrid, FiExternalLink,
+  FiSun, FiBarChart2, FiPieChart, FiList, FiGrid, FiExternalLink,
   FiCopy, FiMoreHorizontal, FiCalendar, FiTag,
 } from 'react-icons/fi';
 import DashboardLayout from '@/components/layout/DashboardLayout';
@@ -61,7 +62,7 @@ const INSIGHT_TYPES = {
   abstraction: {
     label: 'Abstraction',
     color: 'green',
-    icon: FiBrain,
+    icon: FiCpu,
     description: 'Higher-level insights and meta-analysis',
   },
 };
@@ -231,9 +232,9 @@ const AtlasInsightsDashboard = () => {
     filtered.sort((a, b) => {
       switch (sortBy) {
         case 'newest':
-          return new Date(b.created_at) - new Date(a.created_at);
+          return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
         case 'oldest':
-          return new Date(a.created_at) - new Date(b.created_at);
+          return new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
         case 'confidence':
           return b.confidence_score - a.confidence_score;
         default:
@@ -267,7 +268,7 @@ const AtlasInsightsDashboard = () => {
   const formatDate = (dateString) => {
     const date = new Date(dateString);
     const now = new Date();
-    const diff = now - date;
+    const diff = now.getTime() - date.getTime();
     const hours = Math.floor(diff / 3600000);
     const days = Math.floor(diff / 86400000);
 
@@ -318,6 +319,7 @@ const AtlasInsightsDashboard = () => {
                 <HStack spacing={3}>
                   <Tooltip label="Refresh data">
                     <IconButton
+                      aria-label="Refresh data"
                       icon={<FiRefreshCw />}
                       onClick={() => loadInsights()}
                       isLoading={loading}
@@ -393,13 +395,16 @@ const AtlasInsightsDashboard = () => {
             <VStack spacing={4} align="stretch">
               {/* Top Row: Search and View Toggle */}
               <HStack spacing={4} flexWrap="wrap">
-                <Input
-                  placeholder="Search insights..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  leftIcon={<FiSearch />}
-                  maxW="400px"
-                />
+                <InputGroup maxW="400px">
+                  <InputLeftElement pointerEvents="none">
+                    <FiSearch />
+                  </InputLeftElement>
+                  <Input
+                    placeholder="Search insights..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                  />
+                </InputGroup>
                 <Spacer />
                 <HStack spacing={2}>
                   <Select
@@ -536,7 +541,7 @@ const AtlasInsightsDashboard = () => {
           ) : filteredInsights.length === 0 ? (
             <GlassPanel p={12} textAlign="center">
               <VStack spacing={4}>
-                <FiLightbulb size={48} color="#718096" />
+                <FiSun size={48} color="#718096" />
                 <Heading size="md" color={textSecondary}>
                   No insights found
                 </Heading>
@@ -753,7 +758,6 @@ const InsightCard = ({
       overflow="hidden"
       borderWidth="1px"
       borderColor={borderColor}
-      transition="all 0.2s"
       _hover={{ transform: 'translateY(-4px)', boxShadow: 'xl' }}
       cursor="pointer"
       onClick={onExpand}
@@ -900,7 +904,6 @@ const InsightListItem = ({
       borderWidth="1px"
       _hover={{ borderColor: 'blue.300', cursor: 'pointer' }}
       onClick={onViewDetails}
-      transition="all 0.2s"
     >
       <HStack spacing={4} align="center">
         <Box

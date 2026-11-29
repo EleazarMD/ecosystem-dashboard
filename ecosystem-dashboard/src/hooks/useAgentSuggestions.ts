@@ -5,7 +5,6 @@ import {
   FiTrendingUp, 
   FiSettings, 
   FiDatabase,
-  FiCpu,
   FiHardDrive,
   FiWifi
 } from 'react-icons/fi';
@@ -54,12 +53,9 @@ export const useAgentSuggestions = (): AgentSuggestionsState & AgentSuggestionsA
 
     // Analyze system health
     const unhealthyServices = services.filter(service => 
-      service.status !== 'healthy' && service.status !== 'running'
+      service.status !== 'OPERATIONAL'
     );
     
-    const highResourceServices = services.filter(service => 
-      service.cpuUsage && service.cpuUsage > 80
-    );
 
     const recentErrors = activities
       .filter(activity => activity.type === 'error')
@@ -86,17 +82,6 @@ export const useAgentSuggestions = (): AgentSuggestionsState & AgentSuggestionsA
       });
     }
 
-    // Resource optimization suggestions
-    if (highResourceServices.length > 0) {
-      suggestions.push({
-        text: `Optimize resource usage for ${highResourceServices.length} high-usage service(s)`,
-        icon: FiCpu,
-        category: 'optimization',
-        priority: 'medium',
-        reasoning: 'Services consuming excessive CPU resources',
-        confidence: 0.80
-      });
-    }
 
     // Monitoring suggestions based on recent activity
     if (recentErrors.length > 2) {
@@ -112,7 +97,7 @@ export const useAgentSuggestions = (): AgentSuggestionsState & AgentSuggestionsA
 
     // Proactive monitoring suggestions
     const totalServices = services.length;
-    const healthyServices = services.filter(s => s.status === 'healthy' || s.status === 'running').length;
+    const healthyServices = services.filter(s => s.status === 'OPERATIONAL').length;
     const healthPercentage = totalServices > 0 ? (healthyServices / totalServices) * 100 : 100;
 
     if (healthPercentage === 100 && suggestions.length === 0) {
@@ -206,7 +191,7 @@ export const useAgentSuggestions = (): AgentSuggestionsState & AgentSuggestionsA
       }
 
       const systemContext = {
-        services: services.map(s => ({ name: s.name, status: s.status, cpu: s.cpuUsage })),
+        services: services.map(s => ({ name: s.name, status: s.status })),
         recentActivities: activities.slice(0, 5).map(a => ({ type: a.type, message: a.message })),
         currentSuggestions: baseSuggestions.map(s => ({ text: s.text, category: s.category }))
       };

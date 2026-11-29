@@ -28,7 +28,16 @@ interface CommentOperation {
   block_id?: string;
   comment_id?: string;
   user_id?: string;
-  data?: Record<string, unknown>;
+  data?: CommentOperationData;
+}
+
+interface CommentOperationData {
+  content?: string;
+  parent_comment_id?: string;
+  anchor?: unknown;
+  mentions?: string[];
+  emoji?: string;
+  [key: string]: unknown;
 }
 
 export default withAPIAuth(async (req, res, authContext) => handler(req, res, authContext));

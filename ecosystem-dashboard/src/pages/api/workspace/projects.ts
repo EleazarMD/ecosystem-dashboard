@@ -197,9 +197,9 @@ async function handler(
                 type: 'select', 
                 config: { 
                   options: [
-                    { name: 'Todo', color: 'gray' },
-                    { name: 'In Progress', color: 'blue' },
-                    { name: 'Done', color: 'green' },
+                    { id: 'todo', name: 'Todo', color: 'gray' },
+                    { id: 'in-progress', name: 'In Progress', color: 'blue' },
+                    { id: 'done', name: 'Done', color: 'green' },
                   ] 
                 }, 
                 position: 1 
@@ -209,10 +209,10 @@ async function handler(
                 type: 'select', 
                 config: { 
                   options: [
-                    { name: 'Low', color: 'gray' },
-                    { name: 'Medium', color: 'blue' },
-                    { name: 'High', color: 'orange' },
-                    { name: 'Urgent', color: 'red' },
+                    { id: 'low', name: 'Low', color: 'gray' },
+                    { id: 'medium', name: 'Medium', color: 'blue' },
+                    { id: 'high', name: 'High', color: 'orange' },
+                    { id: 'urgent', name: 'Urgent', color: 'red' },
                   ] 
                 }, 
                 position: 2 

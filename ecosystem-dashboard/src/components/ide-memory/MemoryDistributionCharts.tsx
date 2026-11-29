@@ -245,7 +245,7 @@ const MemoryDistributionCharts: React.FC<MemoryDistributionChartsProps> = ({ hei
               outerRadius={80}
               fill="#8884d8"
               dataKey="count"
-              label={({ displayName, percentage }) => `${displayName}: ${percentage}%`}
+              label={({ payload }) => `${payload.displayName}: ${payload.percentage}%`}
               labelLine={false}
             >
               {processedData.map((entry, index) => (
@@ -336,9 +336,10 @@ const MemoryDistributionCharts: React.FC<MemoryDistributionChartsProps> = ({ hei
             fill="#8884d8"
             content={({ root, depth, x, y, width, height, index, payload, colors, name }) => {
               if (depth === 1 && payload && x !== undefined && y !== undefined && width && height) {
-                const fillColor = payload.fill || projectColors[(index || 0) % projectColors.length];
-                const itemName = payload.name || name || 'Unknown';
-                const itemSize = payload.size || 0;
+                const item = payload as { fill?: string; name?: string; size?: number };
+                const fillColor = item.fill || projectColors[(index || 0) % projectColors.length];
+                const itemName = item.name || name || 'Unknown';
+                const itemSize = item.size || 0;
                 
                 return (
                   <g>
@@ -568,7 +569,7 @@ const MemoryDistributionCharts: React.FC<MemoryDistributionChartsProps> = ({ hei
                         outerRadius={80}
                         fill="#8884d8"
                         dataKey="count"
-                        label={({ name, percentage }) => `${name}: ${percentage}%`}
+                        label={({ name, payload }) => `${name}: ${payload.percentage}%`}
                       >
                         <Cell fill="#10B981" />
                         <Cell fill="#EF4444" />

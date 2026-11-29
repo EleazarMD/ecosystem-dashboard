@@ -1,9 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
-import {
-  getBrowserAHISClient,
-  AHISRequestData,
-  AHISResponseData,
-} from './browser-ahis-client';
+import { getBrowserAHISClient } from './browser-ahis-client';
+import type { AHISRequestData, AHISResponseData } from './browser-mcp-client';
 
 // Define notification types that were previously imported from the AHIS client
 export enum NotificationSeverity {
@@ -157,22 +154,25 @@ export const useWebSocket = () => {
     ahisClient.subscribeToEvents(AHISEventType.RESPONSE_SENT, handleResponse);
     ahisClient.subscribeToEvents('error', handleError);
     ahisClient.subscribeToEvents('activityUpdate', handleActivityUpdate);
-    ahisClient.subscribeToEvents('connectionStatus', (data: { status: string }) => {
+    const handleConnectionStatus = (data: { status: string }) => {
       setIsConnected(data.status === 'connected');
-    });
+    };
+    ahisClient.subscribeToEvents('connectionStatus', handleConnectionStatus);
 
     // Also listen for the actual connection events from the AHIS client
-    ahisClient.subscribeToEvents('ahis:connected', () => {
+    const handleAhisConnected = () => {
       console.log('AI Homelab: AHIS client connected event received');
       setIsConnected(true);
       setError(null);
       fetchActivityData();
-    });
+    };
+    ahisClient.subscribeToEvents('ahis:connected', handleAhisConnected);
 
-    ahisClient.subscribeToEvents('ahis:disconnect', () => {
+    const handleAhisDisconnect = () => {
       console.log('AI Homelab: AHIS client disconnect event received');
       setIsConnected(false);
-    });
+    };
+    ahisClient.subscribeToEvents('ahis:disconnect', handleAhisDisconnect);
 
     // Clean up on unmount
     return () => {
@@ -187,9 +187,9 @@ export const useWebSocket = () => {
       ahisClient.unsubscribeFromEvents(AHISEventType.RESPONSE_SENT, handleResponse);
       ahisClient.unsubscribeFromEvents('error', handleError);
       ahisClient.unsubscribeFromEvents('activityUpdate', handleActivityUpdate);
-      ahisClient.unsubscribeFromEvents('connectionStatus');
-      ahisClient.unsubscribeFromEvents('ahis:connected');
-      ahisClient.unsubscribeFromEvents('ahis:disconnect');
+      ahisClient.unsubscribeFromEvents('connectionStatus', handleConnectionStatus);
+      ahisClient.unsubscribeFromEvents('ahis:connected', handleAhisConnected);
+      ahisClient.unsubscribeFromEvents('ahis:disconnect', handleAhisDisconnect);
     };
   }, []);
 
