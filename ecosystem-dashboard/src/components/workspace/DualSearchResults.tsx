@@ -21,11 +21,18 @@ import {
   TabPanel,
 } from '@chakra-ui/react';
 import { FiFileText, FiGlobe, FiExternalLink, FiClock, FiUser } from 'react-icons/fi';
-import type { Citation } from './WorkspaceAI';
+export interface DualSearchCitation {
+  id: string;
+  type: 'workspace' | 'web';
+  title: string;
+  url?: string;
+  domain?: string;
+  snippet?: string;
+}
 import { useSemanticToken } from '@/hooks/useSemanticToken';
 
 interface DualSearchResultsProps {
-  citations: Citation[];
+  citations: DualSearchCitation[];
   metadata: {
     workspaceResultCount: number;
     webResultCount: number;
@@ -126,7 +133,7 @@ export function DualSearchResults({ citations, metadata }: DualSearchResultsProp
   );
 }
 
-function CitationCard({ citation }: { citation: Citation }) {
+function CitationCard({ citation }: { citation: DualSearchCitation }) {
   const router = useRouter();
   const borderColor = useSemanticToken('border.default');
   const hoverBg = useSemanticToken('surface.base');

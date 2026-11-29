@@ -4,6 +4,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '../auth/[...nextauth]';
 import { getLearningPhase1Service } from '@/domains/learning/features/attempt-grading';
 import type { LearnAgeBand } from '@/domains/learning/shared/phase1-content';
+import type { LearnContentType } from '@/lib/kids-pic/phase1-starter-content';
 
 interface PublicLearnContentItem {
   id: string;
@@ -11,7 +12,7 @@ interface PublicLearnContentItem {
   subject: 'math' | 'reading' | 'analytical' | 'science' | 'writing';
   skillCode: string;
   analyticalTags: string[];
-  type: 'problem' | 'question';
+  type: LearnContentType;
   ageBand: LearnAgeBand;
   minGrade: string;
   maxGrade: string;

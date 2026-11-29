@@ -359,15 +359,16 @@ const EnhancedGraphContent: React.FC = () => {
                   onLimitChange={setLimit}
                   onRelationTypesChange={setRelationTypes}
                   onRefresh={() => setRefreshTrigger(prev => prev + 1)}
-                  nodeTypes={Object.keys(graphData.stats?.nodeTypes || {})}
-                  relationshipTypes={Object.keys(graphData.stats?.relationshipTypes || {})}
+                  availableRelationTypes={Object.keys(graphData.stats?.relationshipTypes || {})}
                 />
                 
                 <GraphViewer
-                  data={graphData}
+                  key={refreshTrigger}
                   onNodeSelect={handleNodeSelect}
                   focusEntity={focusEntity}
-                  refreshTrigger={refreshTrigger}
+                  depth={depth}
+                  limit={limit}
+                  relationTypes={relationTypes}
                 />
               </Box>
             )}
@@ -420,11 +421,12 @@ const EnhancedGraphContent: React.FC = () => {
             {graphData && (
               <Box height="calc(100vh - 120px)">
                 <GraphViewer
-                  data={graphData}
+                  key={refreshTrigger}
                   onNodeSelect={handleNodeSelect}
                   focusEntity={focusEntity}
-                  refreshTrigger={refreshTrigger}
-                  isFullscreen
+                  depth={depth}
+                  limit={limit}
+                  relationTypes={relationTypes}
                 />
               </Box>
             )}
