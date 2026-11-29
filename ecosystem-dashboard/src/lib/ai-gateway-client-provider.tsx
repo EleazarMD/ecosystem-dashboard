@@ -4,7 +4,8 @@
  */
 
 import * as React from 'react';
-import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState, ReactNode } from 'react';
+import { getModels } from '@/lib/api/aiGatewayService';
 
 // Connection states
 export enum ConnectionState {
@@ -162,7 +163,7 @@ export function AIGatewayClientProvider({
   };
 
   // Get health status (proxied through Next.js API)
-  const getHealth = async (): Promise<HealthStatus> => {
+  const getHealth = useCallback(async (): Promise<HealthStatus> => {
     const response = await fetch(config.healthEndpoint || '/api/ai-gateway/health');
 
     if (!response.ok) {
@@ -178,9 +179,9 @@ export function AIGatewayClientProvider({
       uptime: data.upstream?.uptime ?? data.uptime,
       services: data.upstream?.services ?? data.services
     };
-  };
+  }, [config.healthEndpoint]);
 
-  const refreshHealth = async (): Promise<void> => {
+  const refreshHealth = useCallback(async (): Promise<void> => {
     try {
       const health = await getHealth();
       setHealthStatus(health);
@@ -195,23 +196,19 @@ export function AIGatewayClientProvider({
     } finally {
       setLastHealthCheck(new Date());
     }
-  };
+  }, [getHealth]);
 
-  const refreshModels = async (): Promise<void> => {
+  const refreshModels = useCallback(async (): Promise<void> => {
     setIsLoadingModels(true);
     try {
-      const response = await fetch('/api/ai-gateway/status');
-      if (!response.ok) {
-        throw new Error(`Status request failed: ${response.status}`);
-      }
-      const data = await response.json();
+      const data = await getModels();
       setModels(Array.isArray(data.models) ? data.models : []);
     } catch (err) {
       setModels([]);
     } finally {
       setIsLoadingModels(false);
     }
-  };
+  }, []);
 
   const connect = async (): Promise<void> => {
     setConnectionState(ConnectionState.CONNECTING);
