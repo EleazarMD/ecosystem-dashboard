@@ -61,7 +61,8 @@ import { GlassPanel } from '@/components/ui/GlassPanel';
 import { useSemanticToken } from '@/hooks/useSemanticToken';
 import { withParent } from '@/lib/auth/withParent';
 import { useRightPanel } from '@/contexts/RightPanelContext';
-import { SAFETY_PRESETS, SAFETY_CATEGORY_DEFINITIONS, getSafetyCategoriesForLevel, type SafetyCategoryCode } from '@/lib/platform/safety-presets';
+import { SAFETY_PRESETS, SAFETY_CATEGORY_DEFINITIONS, getSafetyCategoriesForLevel } from '@/lib/platform/safety-presets';
+import type { SafetyCategoryCode } from '@/lib/platform/child-account-types';
 import type { ContentFilterLevel } from '@/lib/platform/child-account-types';
 
 interface ParentalControls {

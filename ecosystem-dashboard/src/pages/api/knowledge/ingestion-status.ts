@@ -51,7 +51,7 @@ export default async function handler(
       agentPorts.map(async (port) => {
         try {
           const response = await fetch(`http://localhost:${port}/health`, {
-            timeout: 2000,
+            signal: AbortSignal.timeout(2000),
           });
           return { port, healthy: response.ok };
         } catch {
@@ -61,7 +61,7 @@ export default async function handler(
     );
 
     const healthyAgents = agentStatuses
-      .filter((result): result is PromiseSettledResult<{ port: number; healthy: boolean }> => 
+      .filter((result): result is PromiseFulfilledResult<{ port: number; healthy: boolean }> => 
         result.status === 'fulfilled' && result.value.healthy
       )
       .map(result => result.value.port);

@@ -118,7 +118,7 @@ ${content.substring(0, 4000)}${content.length > 4000 ? '...' : ''}`
     let statusCode = 500;
 
     if (error.code === 'ECONNREFUSED') {
-      errorMessage = `AI Inferencing service is offline (${AI_INFERENCING_URL}). Please ensure the service is running.`;
+      errorMessage = `AI Inferencing service is offline (${VLLM_URL}). Please ensure the service is running.`;
       statusCode = 503;
     } else if (error.response?.status === 503) {
       errorMessage = 'AI Inferencing service is temporarily unavailable';

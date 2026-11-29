@@ -268,7 +268,7 @@ const DocumentationPage: React.FC = () => {
           status: 'complete',
           found: formattedResults.length,
           processed: formattedResults.length,
-          errors: result.errors || []
+          errors: []
         };
         
         setProjectScans(prev => [...prev.filter(p => p.project !== project), completedStatus]);

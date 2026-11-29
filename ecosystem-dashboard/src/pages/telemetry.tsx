@@ -181,7 +181,7 @@ export default function TelemetryDashboard() {
   // Show loading state until mounted to prevent hydration mismatch
   if (!mounted || loading) {
     return (
-      <ContentAreaLayout>
+      <ContentAreaLayout leftPanelWidth={0}>
         <VStack h="full" justify="center" align="center">
           <Spinner size="xl" color="purple.500" thickness="4px" />
           <Text>Loading telemetry data...</Text>
@@ -191,7 +191,7 @@ export default function TelemetryDashboard() {
   }
 
   return (
-    <ContentAreaLayout>
+    <ContentAreaLayout leftPanelWidth={0}>
       <VStack spacing={6} align="stretch" p={6}>
         {/* Header */}
         <HStack justify="space-between">
