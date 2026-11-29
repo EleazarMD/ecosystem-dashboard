@@ -701,9 +701,9 @@ export default function MultiAgentEvaluatorPanel() {
                               <Th isNumeric>Before</Th>
                               <Th isNumeric>After</Th>
                               <Th isNumeric>Δ</Th>
-                              <Th isNumeric><Icon as={Eye} boxSize={3} title="Frontend" /></Th>
-                              <Th isNumeric><Icon as={Cpu} boxSize={3} title="Middletier" /></Th>
-                              <Th isNumeric><Icon as={Database} boxSize={3} title="Backend" /></Th>
+                              <Th isNumeric><Icon as={Eye} boxSize={3} aria-label="Frontend" /></Th>
+                              <Th isNumeric><Icon as={Cpu} boxSize={3} aria-label="Middletier" /></Th>
+                              <Th isNumeric><Icon as={Database} boxSize={3} aria-label="Backend" /></Th>
                             </Tr>
                           </Thead>
                           <Tbody>

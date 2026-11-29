@@ -317,6 +317,7 @@ export function ApprovalProvider({ children, userId = 'default-user' }: Approval
                   action_type: message.data.action_type,
                   status: message.data.status,
                   priority: message.data.priority,
+                  urgency: message.data.urgency,
                   title: message.data.title,
                   summary: message.data.summary,
                   agent_name: message.data.agent.name,

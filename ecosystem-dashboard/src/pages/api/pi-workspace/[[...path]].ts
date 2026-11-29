@@ -32,7 +32,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         ...(req.headers['content-type'] ? { 'content-type': req.headers['content-type'] } : {}),
         ...(req.headers['accept'] ? { 'accept': req.headers['accept'] } : {}),
       },
-      body: req.method !== 'GET' && req.method !== 'HEAD' ? req : undefined,
+      body: req.method !== 'GET' && req.method !== 'HEAD' ? (req as unknown as BodyInit) : undefined,
       // @ts-ignore
       duplex: 'half',
     });

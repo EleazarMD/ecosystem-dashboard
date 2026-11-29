@@ -34,7 +34,7 @@ export default async function handler(
           requestId: `pipeline_${Date.now()}`,
           sender: 'dashboard'
         }),
-        timeout: 5000,
+        signal: AbortSignal.timeout(5000),
       });
 
       if (response.ok) {

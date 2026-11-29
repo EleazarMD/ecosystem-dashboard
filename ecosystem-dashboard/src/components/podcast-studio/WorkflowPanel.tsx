@@ -523,7 +523,12 @@ export default function WorkflowPanel({
     setActivePresetName(preset.name);  // Track which preset is active
     setParticipantCount(config.participantCount);
     setPodcastFormat(config.podcastFormat);  // Style is auto-derived from this
-    setParticipants(config.participants);
+    setParticipants(config.participants.map((p, i) => ({
+      name: p.name || `Speaker ${i + 1}`,
+      role: p.role,
+      gender: (p as { gender?: string }).gender || 'neutral',
+      personality: p.personality,
+    })));
     setLength(config.length);
     setTone(config.tone);
     setAudience(config.audience);

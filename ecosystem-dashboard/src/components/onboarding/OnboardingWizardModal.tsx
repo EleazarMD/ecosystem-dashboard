@@ -189,7 +189,7 @@ export function OnboardingWizardModal({
       ...(existingTenantId ? { tenantMode: 'join' as const, existingTenantId } : {}),
     },
     email: { ...EMAIL_DEFAULTS },
-    infrastructure: getDefaultInfrastructure('new-tenant', 'starter'),
+    infrastructure: getDefaultInfrastructure('new-tenant', 'free'),
     localLLMs: { ...LOCAL_LLM_DEFAULTS },
     cloudProviders: { ...CLOUD_PROVIDER_DEFAULTS },
     exomind: { ...EXOMIND_DEFAULTS },

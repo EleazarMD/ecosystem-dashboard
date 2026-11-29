@@ -265,7 +265,7 @@ function GooseRecipesPage() {
       category: recipe.category,
       instructions: recipe.instructions,
       systemPrompt: recipe.system_prompt || '',
-      parameters: recipe.parameters || { temperature: 0.7, max_tokens: 500 },
+      parameters: { temperature: 0.7, max_tokens: 500, ...(recipe.parameters || {}) },
       tags: recipe.tags || [],
       isPublic: recipe.is_public,
       targetAudience: recipe.target_audience,
