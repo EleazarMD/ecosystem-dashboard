@@ -66,7 +66,6 @@ export default function AIGatewayWorkingPage() {
 
   // AI Gateway client
   const {
-    client,
     isConnected,
     connectionState,
     isLoading,

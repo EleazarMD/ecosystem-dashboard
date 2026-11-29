@@ -17,6 +17,7 @@ import type {
   ApprovalActionType,
   ApprovalPayload,
   ApprovalPriority,
+  ApprovalUrgency,
   AgentSource,
   RiskAssessment,
   CalendarEventPayload,
@@ -27,7 +28,7 @@ import type {
   CloudServiceInfo,
   ResearchRequestPayload,
 } from '@/types/approval';
-import { isCalendarPayload, isEmailPayload, MODEL_PRICING } from '@/types/approval';
+import { isCalendarPayload, isEmailPayload, MODEL_PRICING, URGENCY_EXPIRY_DEFAULTS } from '@/types/approval';
 import pool from '@/lib/db/approvals-db';
 
 // In-memory cache for settings (loaded from DB on first access)
@@ -215,8 +216,9 @@ export async function createApprovalRequest(params: {
   aiReasoning?: string;
   aiConfidence?: number;
   context?: string;
+  urgency?: ApprovalUrgency;
 }): Promise<ApprovalRequest> {
-  const { actionType, payload, agent, userId, title, aiReasoning, aiConfidence, context } = params;
+  const { actionType, payload, agent, userId, title, aiReasoning, aiConfidence, context, urgency = 'medium' } = params;
   
   const risk = assessRisk(actionType, payload);
   const priority = determinePriority(actionType, risk, payload);
@@ -235,6 +237,7 @@ export async function createApprovalRequest(params: {
     action_type: actionType,
     status: 'pending',
     priority,
+    urgency,
     agent,
     user_id: userId,
     title: title || generateSummary(actionType, payload),
@@ -537,7 +540,7 @@ async function executeKnowledgeGraphAction(approval: ApprovalRequest): Promise<a
 async function executeGenericAction(approval: ApprovalRequest): Promise<any> {
   // Check if this is an OpenClaw action that needs webhook callback
   const isOpenClawAction = approval.agent?.name?.toLowerCase().includes('openclaw') || 
-                           approval.payload?.source === 'openclaw';
+                           (!!approval.payload && 'source' in approval.payload && approval.payload.source === 'openclaw');
   
   if (isOpenClawAction) {
     // Send webhook callback to OpenClaw gateway
@@ -953,6 +956,7 @@ export async function getPendingApprovals(userId: string): Promise<ApprovalSumma
       action_type: row.action_type,
       status: row.status,
       priority: row.priority,
+      urgency: row.urgency || 'medium',
       title: row.title,
       summary: row.summary,
       agent_name: row.agent_name || '',
@@ -995,6 +999,7 @@ function rowToApprovalRequest(row: any): ApprovalRequest {
     action_type: row.action_type,
     status: row.status,
     priority: row.priority,
+    urgency: row.urgency || 'medium',
     agent: {
       id: row.agent_id,
       name: row.agent_name,
@@ -1127,6 +1132,11 @@ export function getDefaultSettings(userId: string): ApprovalSettings {
     enabled: true,
     auto_approve_low_risk: false,
     expiry_hours: 24,
+    urgency_expiry_hours: {
+      non_urgent: URGENCY_EXPIRY_DEFAULTS.non_urgent,
+      medium: URGENCY_EXPIRY_DEFAULTS.medium ?? 72,
+      urgent: URGENCY_EXPIRY_DEFAULTS.urgent ?? 24,
+    },
     push_notifications: true,
     email_notifications: false,
     sms_notifications: false,
@@ -1184,6 +1194,7 @@ export async function getSettings(userId: string): Promise<ApprovalSettings> {
       enabled: row.enabled,
       auto_approve_low_risk: row.auto_approve_low_risk,
       expiry_hours: row.expiry_hours,
+      urgency_expiry_hours: row.urgency_expiry_hours || getDefaultSettings(userId).urgency_expiry_hours,
       push_notifications: true,
       email_notifications: false,
       sms_notifications: false,

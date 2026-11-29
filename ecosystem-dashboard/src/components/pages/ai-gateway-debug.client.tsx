@@ -42,7 +42,6 @@ export default function AIGatewayDebugPage() {
   
   // Test AI Gateway client hook
   const {
-    client,
     isConnected,
     connectionState,
     models,

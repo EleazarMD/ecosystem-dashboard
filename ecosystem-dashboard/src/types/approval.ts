@@ -540,12 +540,12 @@ export interface ApprovalSettings {
   quiet_hours_end?: string;
   
   // Per-action-type settings
-  action_settings: Record<ApprovalActionType, {
+  action_settings: Partial<Record<ApprovalActionType, {
     enabled: boolean;
     auto_approve?: boolean;
     expiry_hours?: number;
     notify_channels: ('push' | 'email' | 'sms' | 'dashboard')[];
-  }>;
+  }>>;
   
   // Trusted agents (can bypass approval)
   trusted_agents: string[];

@@ -376,7 +376,7 @@ const KubernetesIntelligentClusterDashboard: React.FC = () => {
               
               <SafeGrid item xs={6} md={3}>
                 <Typography variant="h4" color="secondary">
-                  {clusterStatuses.filter(s => s.status === 'running').length}
+                  {clusterStatuses.filter(s => s.status.state === 'running').length}
                 </Typography>
                 <Typography variant="body2">
                   Active Clusters
@@ -385,7 +385,7 @@ const KubernetesIntelligentClusterDashboard: React.FC = () => {
 
               <SafeGrid item xs={6} md={3}>
                 <Typography variant="h4" color="success.main">
-                  {Math.round(clusterStatuses.reduce((acc, s) => acc + (s.metrics?.cpuUsage || 0), 0) / clusterStatuses.length)}%
+                  {Math.round(clusterStatuses.reduce((acc, s) => acc + (s.metrics?.cpu?.usage || 0), 0) / clusterStatuses.length)}%
                 </Typography>
                 <Typography variant="body2">
                   Avg CPU Usage

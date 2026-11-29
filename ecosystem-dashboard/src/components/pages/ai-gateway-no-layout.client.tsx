@@ -65,7 +65,6 @@ export default function AIGatewayNoLayoutPage() {
 
   // AI Gateway client
   const {
-    client,
     isConnected,
     connectionState,
     isLoading,
