@@ -45,7 +45,7 @@ function ThemeCard({ theme, isSelected, onSelect }: ThemeCardProps) {
         onClick={onSelect}
         transition="all 0.2s"
         _hover={{
-          borderColor: theme.primary,
+          borderColor: theme.colors.primary,
           transform: 'translateY(-2px)',
           shadow: 'md',
         }}
@@ -53,7 +53,7 @@ function ThemeCard({ theme, isSelected, onSelect }: ThemeCardProps) {
         {/* Theme Preview */}
         <Box
           h="80px"
-          bg={theme.background}
+          bg={theme.colors.background}
           position="relative"
           overflow="hidden"
         >
@@ -80,7 +80,7 @@ function ThemeCard({ theme, isSelected, onSelect }: ThemeCardProps) {
             <Box
               h="8px"
               borderRadius="full"
-              bg={theme.primary}
+              bg={theme.colors.primary}
               opacity={0.8}
             />
 
@@ -108,7 +108,7 @@ function ThemeCard({ theme, isSelected, onSelect }: ThemeCardProps) {
               position="absolute"
               top={2}
               right={2}
-              bg={theme.primary}
+              bg={theme.colors.primary}
               color={useSemanticToken('text.inverse')}
               borderRadius="full"
               p={1}

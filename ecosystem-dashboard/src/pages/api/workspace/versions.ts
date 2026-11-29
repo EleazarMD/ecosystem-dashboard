@@ -21,7 +21,15 @@ interface VersionOperation {
     | 'restore_version';
   page_id?: string;
   user_id?: string;
-  data?: Record<string, unknown>;
+  data?: VersionOperationData;
+}
+
+interface VersionOperationData {
+  limit?: number;
+  version_number?: number;
+  from_version?: number;
+  to_version?: number;
+  [key: string]: unknown;
 }
 
 export default withAPIAuth(async (req, res, authContext) => handler(req, res, authContext));

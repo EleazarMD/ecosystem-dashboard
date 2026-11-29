@@ -2,15 +2,7 @@ import React, { createContext, useContext, useState, useEffect, ReactNode, useCa
 import logger from '../lib/logger';
 import { getBrowserAHISClient } from '../lib/browser-ahis-client';
 
-// Define Project interface locally since import is missing
-interface Project {
-  id: string;
-  name: string;
-  type: string;
-  path: string;
-  status: string;
-  lastChecked?: string;
-}
+import type { Project } from '@/types';
 
 // 1. Define the shape of the context data
 interface ProgressContextType {

@@ -104,7 +104,7 @@ export default function ChakraFallbackPage() {
                 </Text>
                 
                 <Text fontSize="sm" color={useSemanticToken('text.secondary')}>
-                  Last Updated: {globalSettings?.lastUpdated || 'Never'}
+                  Environment: {globalSettings?.environment || 'Unknown'}
                 </Text>
               </VStack>
             </CardBody>
@@ -122,8 +122,8 @@ export default function ChakraFallbackPage() {
                   </FormLabel>
                   <Switch
                     id="env-fallback"
-                    isChecked={globalSettings?.environmentEnabled || false}
-                    onChange={(e) => toggleEnvironmentFallbacks(e.target.checked)}
+                    isChecked={globalSettings?.environmentControls?.[globalSettings.environment as keyof typeof globalSettings.environmentControls] || false}
+                    onChange={(e) => toggleEnvironmentFallbacks(globalSettings?.environment || 'development', e.target.checked)}
                   />
                 </FormControl>
               </VStack>
