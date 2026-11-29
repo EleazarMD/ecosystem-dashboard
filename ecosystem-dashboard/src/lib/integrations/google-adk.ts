@@ -25,6 +25,7 @@ class MockHomelabAIAgentClient {
 }
 
 const HomelabAIAgentClient = MockHomelabAIAgentClient;
+type HomelabAIAgentClient = MockHomelabAIAgentClient;
 
 interface HomelabAIAgentClientConfig {
   agentId?: string;

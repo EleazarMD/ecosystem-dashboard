@@ -23,7 +23,7 @@ import {
 } from '@chakra-ui/react';
 import {
   FiRefreshCw, FiTrash2, FiCheck, FiX, FiAlertCircle,
-  FiDatabase, FiBrain, FiActivity, FiSearch, FiLayers,
+  FiDatabase, FiCpu, FiActivity, FiSearch, FiLayers,
 } from 'react-icons/fi';
 import DashboardLayout from '@/components/layout/DashboardLayout';
 
@@ -72,7 +72,7 @@ function OverviewTab({ userId = DEFAULT_USER_ID }: { userId?: string }) {
       <SimpleGrid columns={4} spacing={4}>
         <StatCard label="Graph Entities" value={graph?.entities ?? 0} icon={FiDatabase} />
         <StatCard label="Relationships" value={graph?.relationships ?? 0} icon={FiLayers} />
-        <StatCard label="Communities" value={graph?.communities ?? 0} icon={FiBrain} />
+        <StatCard label="Communities" value={graph?.communities ?? 0} icon={FiCpu} />
         <StatCard label="Vector Entities" value={vector?.entities ?? 0} icon={FiSearch} />
       </SimpleGrid>
 
@@ -452,7 +452,7 @@ export default function MemoryConsolePage() {
       <Container maxW="container.xl" py={6}>
         <VStack spacing={4} align="stretch">
           <HStack>
-            <FiBrain size={28} />
+            <FiCpu size={28} />
             <Heading size="lg">Memory Console</Heading>
             <Badge colorScheme="blue" fontSize="sm">PCG :8765</Badge>
             <Spacer />
@@ -479,7 +479,7 @@ export default function MemoryConsolePage() {
               <Tab><HStack><FiActivity /><Text>Overview</Text></HStack></Tab>
               <Tab><HStack><FiDatabase /><Text>Graph</Text></HStack></Tab>
               <Tab><HStack><FiLayers /><Text>Preferences</Text></HStack></Tab>
-              <Tab><HStack><FiBrain /><Text>Observations</Text></HStack></Tab>
+              <Tab><HStack><FiCpu /><Text>Observations</Text></HStack></Tab>
               <Tab><HStack><FiAlertCircle /><Text>Interventions</Text></HStack></Tab>
               <Tab><HStack><FiRefreshCw /><Text>Consolidation</Text></HStack></Tab>
               <Tab><HStack><FiSearch /><Text>Retrieval Debug</Text></HStack></Tab>

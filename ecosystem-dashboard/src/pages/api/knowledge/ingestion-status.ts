@@ -61,7 +61,7 @@ export default async function handler(
     );
 
     const healthyAgents = agentStatuses
-      .filter((result): result is PromisedSettledResult<{ port: number; healthy: boolean }> => 
+      .filter((result): result is PromiseSettledResult<{ port: number; healthy: boolean }> => 
         result.status === 'fulfilled' && result.value.healthy
       )
       .map(result => result.value.port);

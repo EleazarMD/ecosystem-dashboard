@@ -9,7 +9,7 @@
 import { getBrowserAHISClient, BrowserAHISClient } from './browser-ahis-client';
 
 // Re-export necessary types
-export type { AHISRequestData, AHISResponseData } from './browser-ahis-client';
+export type { AHISRequestData, AHISResponseData } from './browser-mcp-client';
 
 // Use console for logging in the browser environment
 const logger = console;
@@ -158,8 +158,7 @@ export async function trackDashboardActivity(activity: {
     const client = await getAHISClient();
     
     // Send activity tracking message via WebSocket
-    client.sendMessage({
-      type: 'activity_tracking',
+    await client.callMethod('activity_tracking', {
       data: {
         serviceId: 'ecosystem-dashboard',
         taskId: activity.taskId,
@@ -170,7 +169,7 @@ export async function trackDashboardActivity(activity: {
     });
     
     // Also update service status
-    await client.updateStatus({
+    await client.callMethod('updateStatus', {
       status: 'healthy',
       metadata: {
         lastActivity: activity.action,

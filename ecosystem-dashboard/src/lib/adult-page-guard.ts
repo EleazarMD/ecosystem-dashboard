@@ -12,7 +12,6 @@ import { authOptions } from '@/pages/api/auth/[...nextauth]';
 // Map adult routes to child routes
 const ADULT_TO_CHILD_ROUTES: Record<string, string> = {
   '/email': '/child/email',
-  '/email': '/child/email',
   '/email-graphrag': '/child/email',
   '/workspace': '/child/workspace',
   '/openclaw': '/child/chat',

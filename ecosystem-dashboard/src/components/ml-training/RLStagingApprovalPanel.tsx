@@ -21,7 +21,7 @@ import {
   CheckCircleIcon,
   XCircleIcon,
   ArrowRightIcon,
-  ExternalLinkIcon,
+  ArrowTopRightOnSquareIcon as ExternalLinkIcon,
 } from '@heroicons/react/24/outline';
 import { useSemanticToken } from '@/hooks/useSemanticToken';
 

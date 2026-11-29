@@ -200,6 +200,7 @@ export const InteractiveMemoryList: React.FC<InteractiveMemoryListProps> = ({
                     <HStack spacing={1}>
                       <Tooltip label="View Details">
                         <IconButton
+                          aria-label="View details"
                           icon={<FiEye />}
                           size="sm"
                           variant="ghost"
@@ -208,6 +209,7 @@ export const InteractiveMemoryList: React.FC<InteractiveMemoryListProps> = ({
                       </Tooltip>
                       <Tooltip label="Open Workspace">
                         <IconButton
+                          aria-label="Open workspace"
                           icon={<FiExternalLink />}
                           size="sm"
                           variant="ghost"
