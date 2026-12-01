@@ -260,7 +260,7 @@ export default async function handler(
       data_sources: dataSources,
       conversation_history: [],
       parent_session_id: parentSessionId,
-      session_type: sessionType,
+      session_type: sessionType === 'pdf_analysis' ? 'analysis' : sessionType,
       project_id: inheritedProjectId,
     });
 

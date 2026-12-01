@@ -7,7 +7,6 @@
 
 import { NextApiRequest, NextApiResponse } from 'next';
 import axios from 'axios';
-import { HomelabAIAgentClient } from '@/lib/stubs/agent-client-sdk';
 
 // Agent task endpoint
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -22,13 +21,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const agentUrl = process.env.A2A_AGENT_URL || 'http://localhost:8888';
 
   try {
-    // Initialize the agent client
-    const agentClient = new HomelabAIAgentClient({
-      agentId: 'dashboard-kg-agent',
-      agentName: 'Knowledge Graph Agent',
-      kgUrl: process.env.KNOWLEDGE_GRAPH_URL || 'http://localhost:8765'
-    });
-
     // Handle different HTTP methods
     switch (req.method) {
       case 'GET':

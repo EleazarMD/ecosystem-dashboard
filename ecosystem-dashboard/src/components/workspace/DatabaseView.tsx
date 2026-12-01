@@ -100,7 +100,7 @@ export function DatabaseView({ databaseId, onPageClick }: DatabaseViewProps) {
         const { entries } = await response.json();
         
         // Create a map for quick lookup
-        const metadataMap = new Map(
+        const metadataMap = new Map<string, { columnCount: number; rowCount: number }>(
           entries.map((entry: any) => [
             entry.entry_id,
             {

@@ -449,9 +449,9 @@ const IDEMemoryPage: React.FC = () => {
                       <CardBody>
                         <Stat>
                           <StatLabel>Pending Approvals</StatLabel>
-                          <StatNumber>{approvalQueue?.length || 0}</StatNumber>
+                          <StatNumber>{queueData?.queue_stats?.total_pending || 0}</StatNumber>
                           <StatHelpText>
-                            {(approvalQueue?.length || 0) > 0 ? (
+                            {(queueData?.queue_stats?.total_pending || 0) > 0 ? (
                               <Badge colorScheme="orange">Action Required</Badge>
                             ) : (
                               <Badge colorScheme="green">All Clear</Badge>

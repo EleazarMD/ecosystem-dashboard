@@ -19,7 +19,7 @@ import {
   TabPanel,
 } from '@chakra-ui/react';
 import { FiPlus, FiFile, FiCheckSquare, FiSquare, FiX, FiMoreVertical, FiTrash2, FiEdit, FiEye, FiCopy, FiFileText, FiMusic, FiChevronLeft, FiRefreshCw, FiDisc, FiDownload, FiZap } from 'react-icons/fi';
-import { ResearchMaterial } from '../../../pages/podcast-studio';
+import { ResearchMaterial } from '../../pages/podcast-studio';
 import RetractablePanel from '../layout/RetractablePanel';
 import { useSidebar } from '../../contexts/SidebarContext';
 import VinylDiskIcon from '../icons/VinylDiskIcon';

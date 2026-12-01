@@ -21,7 +21,7 @@ import {
   Tooltip,
 } from '@chakra-ui/react';
 import { FiPlus, FiFile, FiMoreVertical, FiTrash2, FiEdit, FiEye } from 'react-icons/fi';
-import { ResearchMaterial } from '../../../pages/podcast-studio';
+import { ResearchMaterial } from '../../pages/podcast-studio';
 import { useSemanticToken } from '@/hooks/useSemanticToken';
 
 interface SourcesListViewProps {

@@ -330,7 +330,7 @@ export const DefaultAgentConfig: AgentConfiguration = {
 
 // Environment-specific overrides
 const getEnvironmentConfig = (): Partial<AgentConfiguration> => {
-  const env = process.env.NODE_ENV || 'development';
+  const env: string = process.env.NODE_ENV || 'development';
   
   switch (env) {
     case 'production':

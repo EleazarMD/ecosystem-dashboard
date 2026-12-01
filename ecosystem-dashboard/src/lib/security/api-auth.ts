@@ -45,7 +45,7 @@ export async function validateAPIAuth(
         userId: session.user.id,
         userEmail: session.user.email || '',
         tenantId: req.headers['x-tenant-id'] as string | undefined,
-        isAdmin: session.user.role === 'platform-admin',
+        isAdmin: session.user.platformRole === 'platform-admin',
         requestId,
         timestamp: Date.now(),
       },

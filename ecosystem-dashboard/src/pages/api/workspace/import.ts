@@ -12,6 +12,7 @@
  */
 
 import type { NextApiRequest, NextApiResponse } from 'next';
+import type { PropertyType } from '@/types/workspace';
 import { blockService } from '@/lib/workspace/block-service';
 import { workspaceService } from '@/lib/workspace/workspace-service';
 import { databaseService } from '@/lib/workspace/database-service';
@@ -571,7 +572,7 @@ async function handler(
         // Build schema
         const schema = headers.map((name, i) => ({
           name,
-          type: (column_types as Record<string, string>)[name] || (i === 0 ? 'title' : 'rich_text'),
+          type: ((column_types as Record<string, string>)[name] || (i === 0 ? 'title' : 'rich_text')) as PropertyType,
           config: {},
           position: i,
         }));

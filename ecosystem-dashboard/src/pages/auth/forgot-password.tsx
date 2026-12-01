@@ -14,6 +14,8 @@ import {
   Heading,
   Text,
   Input,
+  InputGroup,
+  InputLeftElement,
   Button,
   Alert,
   AlertIcon,
@@ -122,14 +124,17 @@ export default function ForgotPassword() {
 
                     <FormControl isRequired>
                       <FormLabel>Email Address</FormLabel>
+                      <InputGroup size="lg">
+                      <InputLeftElement pointerEvents="none">
+                        <FiMail />
+                      </InputLeftElement>
                       <Input
                         type="email"
                         placeholder="you@example.com"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        size="lg"
-                        leftIcon={<FiMail />}
                       />
+                      </InputGroup>
                     </FormControl>
 
                     <Button

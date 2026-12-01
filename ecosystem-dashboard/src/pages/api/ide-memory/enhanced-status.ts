@@ -45,7 +45,7 @@ async function checkMemoryWatcherStatus(): Promise<MemoryWatcherStatus> {
   try {
     const response = await fetch('http://localhost:9578/health', {
       method: 'GET',
-      timeout: 3000,
+      signal: AbortSignal.timeout(3000),
     });
 
     if (response.ok) {
@@ -92,7 +92,7 @@ async function checkIDEMemoryBackendStatus(): Promise<IDEMemoryBackendStatus> {
   try {
     const response = await fetch('http://localhost:9579/health', {
       method: 'GET',
-      timeout: 3000,
+      signal: AbortSignal.timeout(3000),
     });
 
     if (response.ok) {
@@ -131,7 +131,7 @@ async function checkKnowledgeGraphStatus(): Promise<KnowledgeGraphStatus> {
   try {
     const response = await fetch('http://localhost:8765/health', {
       method: 'GET',
-      timeout: 3000,
+      signal: AbortSignal.timeout(3000),
     });
 
     if (response.ok) {

@@ -63,7 +63,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       }
       
       // Default metadata (script metadata will be added later when schema is updated)
-      const language = 'english';
+      const language: string = 'english';
       const voices: string[] = [];
       const speakers: string[] = [];
       

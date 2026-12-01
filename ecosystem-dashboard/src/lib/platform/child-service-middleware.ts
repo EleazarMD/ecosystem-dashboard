@@ -18,7 +18,7 @@ import {
   checkChildAccess,
   getChildSafetySystemPrompt,
 } from './content-filter-service';
-import { ParentalControlsConfig } from './child-account-types';
+import { ParentalControlsConfig, DEFAULT_PARENTAL_CONTROLS } from './child-account-types';
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL || 'postgresql://eleazar@localhost/ecosystem_unified',
@@ -130,6 +130,8 @@ export async function getChildServiceContext(
     allowedServices: userData.allowedServices || [],
     blockedServices: userData.blockedServices || [],
     maxConversationLength: userData.maxConversationLength || 50,
+    safetyCategories: userData.safetyCategories || DEFAULT_PARENTAL_CONTROLS.safetyCategories,
+    dailyImageGenerationLimit: userData.dailyImageGenerationLimit ?? DEFAULT_PARENTAL_CONTROLS.dailyImageGenerationLimit,
     dailyUsageLimitMinutes: userData.dailyUsageLimitMinutes || 120,
     allowedHoursStart: userData.allowedHoursStart || '08:00',
     allowedHoursEnd: userData.allowedHoursEnd || '21:00',

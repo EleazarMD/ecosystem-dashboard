@@ -218,7 +218,12 @@ export default async function handler(
       id: requestId,
       type: validatedBody.type,
       content: sanitizedContent,
-      context: validatedBody.context,
+      context: {
+        ...validatedBody.context,
+        systemState: validatedBody.context.systemState || {},
+        recentActions: validatedBody.context.recentActions || [],
+        userPreferences: validatedBody.context.userPreferences || {},
+      },
       priority: validatedBody.priority,
       timeout: validatedBody.timeout
     };

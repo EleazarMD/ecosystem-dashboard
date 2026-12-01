@@ -34,7 +34,7 @@ import {
   CheckCircle as CheckIcon,
   Error as ErrorIcon
 } from '@mui/icons-material';
-import { useAIGatewayClient } from '@/lib/ai-gateway-client-provider-safe';
+import { useAIGatewayClient } from '@/lib/ai-gateway-client-provider';
 import SafeGrid from '@/components/SafeGrid';
 
 // TabPanel component
@@ -65,7 +65,6 @@ export default function AIGatewayNoLayoutPage() {
 
   // AI Gateway client
   const {
-    client,
     isConnected,
     connectionState,
     isLoading,

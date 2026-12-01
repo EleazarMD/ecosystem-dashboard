@@ -39,6 +39,8 @@ export type PanelContext =
   | 'admin-quotas'
   | 'admin-security'
   | 'admin-family'
+  | 'nova-cache'
+  | 'openclaw-chat'
   | 'default';
 
 export interface PanelConfig {
@@ -234,6 +236,20 @@ export const PANEL_CONFIGS: Record<PanelContext, PanelConfig> = {
       { id: 'ai-settings', label: 'AI Settings', icon: 'FiCpu' },
     ],
     defaultTab: 'ai-settings',
+  },
+  'nova-cache': {
+    width: 400,
+    tabs: [
+      { id: 'ai-settings', label: 'AI Settings', icon: 'FiCpu' },
+    ],
+    defaultTab: 'ai-settings',
+  },
+  'openclaw-chat': {
+    width: 400,
+    tabs: [
+      { id: 'agents', label: 'Agents', icon: 'FiMessageCircle' },
+    ],
+    defaultTab: 'agents',
   },
   // Child Portal Contexts - tabs must match ChildRightPanelButtons and panel components
   // Width 336px (base 280 * 1.2 for 20% wider companion chat)

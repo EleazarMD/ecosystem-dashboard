@@ -96,7 +96,7 @@ export type ApprovalStatus =
 export interface AgentSource {
   id: string;
   name: string;
-  type: 'workspace-ai' | 'email-agent' | 'calendar-agent' | 'automation' | 'goose' | 'openclaw' | 'custom';
+  type: 'workspace-ai' | 'email-agent' | 'calendar-agent' | 'automation' | 'goose' | 'openclaw' | 'coding_agent' | 'custom';
   conversation_id?: string;
   session_id?: string;
 }
@@ -158,6 +158,15 @@ export interface GenericActionPayload {
   target?: string;
   parameters?: Record<string, unknown>;
   description?: string;
+}
+
+export interface TicketFixPayload {
+  ticket_id: string;
+  ticket_title: string;
+  proposed_fix?: unknown;
+  affected_files?: unknown;
+  auto_fixable?: boolean;
+  analysis_agent?: string;
 }
 
 // Knowledge graph action payload
@@ -231,6 +240,7 @@ export type ApprovalPayload =
   | EmailPayload 
   | KnowledgeGraphPayload
   | GenericActionPayload
+  | TicketFixPayload
   | ResearchRequestPayload
   | CloudApiCallPayload
   | LlmInferencePayload
@@ -540,12 +550,12 @@ export interface ApprovalSettings {
   quiet_hours_end?: string;
   
   // Per-action-type settings
-  action_settings: Record<ApprovalActionType, {
+  action_settings: Partial<Record<ApprovalActionType, {
     enabled: boolean;
     auto_approve?: boolean;
     expiry_hours?: number;
     notify_channels: ('push' | 'email' | 'sms' | 'dashboard')[];
-  }>;
+  }>>;
   
   // Trusted agents (can bypass approval)
   trusted_agents: string[];

@@ -230,7 +230,10 @@ export function useOpenClawGateway() {
 
   useEffect(() => {
     setLocalState(_getState());
-    return _subscribe(() => setLocalState(_getState()));
+    const unsubscribe = _subscribe(() => setLocalState(_getState()));
+    return () => {
+      unsubscribe();
+    };
   }, []);
 
   // ─── connect: idempotent — deduplicates concurrent calls via promise ──────

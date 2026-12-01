@@ -42,7 +42,7 @@ export interface AHISClientContextType {
   serviceInfo: any | null;
   connect: () => Promise<void>;
   disconnect: () => Promise<void>;
-  register: (serviceInfo: any) => Promise<void>;
+  register: () => Promise<any>;
   sendMessage: (message: any) => void;
   executeCommand: (method: string, params?: any) => Promise<any>;
   sendHealthCheck: () => Promise<void>;

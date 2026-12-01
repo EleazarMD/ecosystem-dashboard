@@ -943,7 +943,7 @@ export const EmailIntelligencePanel: React.FC<EmailIntelligencePanelProps> = ({ 
         
         // Refresh intelligence data after action
         if (email) {
-          fetchIntelligence(email);
+          fetchAllIntelligence(email.id, email.from_email);
         }
       } else {
         const error = await response.json();

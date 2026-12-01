@@ -364,7 +364,7 @@ const KnowledgeQueryInterface: React.FC<KnowledgeQueryInterfaceProps> = ({
       
       <SafeGrid container spacing={3}>
         {/* Left Column - Suggestions & History */}
-        <SafeGrid size={{ xs: 12, md: 4 }}>
+        <SafeGrid item xs={12} md={4}>
           {/* Query Suggestions */}
           <Collapse in={showSuggestions}>
             <Card sx={{ mb: 3 }}>
@@ -477,7 +477,7 @@ const KnowledgeQueryInterface: React.FC<KnowledgeQueryInterfaceProps> = ({
         </SafeGrid>
         
         {/* Right Column - Results */}
-        <SafeGrid size={{ xs: 12, md: 8 }}>
+        <SafeGrid item xs={12} md={8}>
           <AnimatePresence mode="wait">
             {selectedResult && (
               <motion.div

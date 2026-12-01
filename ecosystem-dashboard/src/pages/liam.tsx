@@ -896,7 +896,6 @@ const LIAMPage: React.FC = () => {
                   <AccordionItem
                     key={dim.id}
                     border="none"
-                    isExpanded={isExpanded}
                     onChange={() => setExpandedCard(isExpanded ? null : dim.id)}
                   >
                     <AccordionButton

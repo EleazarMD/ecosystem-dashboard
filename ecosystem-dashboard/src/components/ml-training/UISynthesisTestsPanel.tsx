@@ -283,7 +283,6 @@ export const UISynthesisTestsPanel: React.FC = () => {
                             key={idx}
                             p={2}
                             bg={test.passed ? 'green.900' : 'red.900'}
-                            bgOpacity={0.2}
                             borderRadius="md"
                             fontSize="sm"
                           >
@@ -324,7 +323,7 @@ export const UISynthesisTestsPanel: React.FC = () => {
               </Text>
               <VStack spacing={3} align="stretch">
                 {results.failures.map((failure, idx) => (
-                  <Box key={idx} p={3} bg="red.900" bgOpacity={0.2} borderRadius="md">
+                  <Box key={idx} p={3} bg="red.900" borderRadius="md">
                     <HStack mb={2}>
                       <Icon as={XCircleIcon} boxSize={5} color="red.400" />
                       <Text fontWeight="medium" color={textPrimary}>

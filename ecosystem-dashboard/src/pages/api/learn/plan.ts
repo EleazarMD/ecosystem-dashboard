@@ -54,7 +54,11 @@ type PlanActivity = LearnPlanActivity & {
 };
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-  await initLearningPlatform().catch(() => {});
+  try {
+    initLearningPlatform();
+  } catch {
+    // learning platform bootstrap is best-effort
+  }
   const session = await getServerSession(req, res, authOptions);
   if (!session?.user) {
     return res.status(401).json({ error: 'Unauthorized' });
@@ -671,7 +675,7 @@ async function fetchLessonAssignmentSkillCodes(childId: string, limit: number): 
     );
     const codes: string[] = [];
     for (const row of result.rows ?? []) {
-      for (const code of (row as { skill_codes?: unknown }).skill_codes ?? []) {
+      for (const code of (row as { skill_codes?: unknown[] | null }).skill_codes ?? []) {
         const c = `${code ?? ''}`.trim();
         if (c) {
           codes.push(c);

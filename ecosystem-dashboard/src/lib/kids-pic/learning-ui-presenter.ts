@@ -48,6 +48,7 @@ const SOURCE_LABELS: Record<LearnPlanSource, string> = {
   kids_pcg_next_objectives: 'Adaptive prerequisite path',
   skill_progress_plus_catalog: 'Progress-based path',
   catalog_fallback: 'Starter content path',
+  learning_path: 'Assigned learning path',
 };
 
 export function describePlanSource(source?: LearnPlanSource): string {

@@ -84,7 +84,7 @@ export function InfrastructureStep({ data, tier, slug, onChange }: Infrastructur
             value={data.diskAllocationGB}
             min={5}
             max={maxDisk[tier]}
-            step={tier === 'enterprise' ? 50 : tier === 'pro' ? 10 : 5}
+            step={tier === 'premium' ? 50 : tier === 'basic' ? 10 : 5}
             onChange={(val) => onChange({ diskAllocationGB: val })}
             colorScheme="blue"
           >

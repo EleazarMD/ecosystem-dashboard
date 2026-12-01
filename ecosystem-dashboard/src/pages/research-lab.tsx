@@ -26,11 +26,11 @@ export default function ResearchLab() {
   const [isSearching, setIsSearching] = useState(false);
   const [results, setResults] = useState<string | null>(null);
 
-  const bgPrimary = useSemanticToken('colors', 'bg.primary');
-  const bgCard = useSemanticToken('colors', 'bg.card');
-  const textPrimary = useSemanticToken('colors', 'text.primary');
-  const textSecondary = useSemanticToken('colors', 'text.secondary');
-  const accentColor = useSemanticToken('colors', 'accent.primary');
+  const bgPrimary = useSemanticToken('bg.primary');
+  const bgCard = useSemanticToken('bg.card');
+  const textPrimary = useSemanticToken('text.primary');
+  const textSecondary = useSemanticToken('text.secondary');
+  const accentColor = useSemanticToken('accent.primary');
 
   const handleSearch = async () => {
     if (!query.trim()) return;

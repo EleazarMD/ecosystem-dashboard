@@ -46,7 +46,7 @@ export default async function handler(
       // Handle comma-separated IDs in query string
       if (approval_ids && typeof approval_ids === 'string') {
         const ids = approval_ids.split(',').map(id => id.trim()).filter(Boolean);
-        const results = getMultipleStatuses(ids);
+        const results = await getMultipleStatuses(ids, userId);
         
         return res.status(200).json({
           success: true,
@@ -61,9 +61,9 @@ export default async function handler(
         });
       }
 
-      const approval = ApprovalService.getApproval(approval_id);
+      const approval = await ApprovalService.getApproval(approval_id);
       
-      if (!approval) {
+      if (!approval || approval.user_id !== userId) {
         return res.status(404).json({
           error: 'Approval not found',
           approval_id,
@@ -99,7 +99,7 @@ export default async function handler(
         });
       }
 
-      const results = getMultipleStatuses(approval_ids);
+      const results = await getMultipleStatuses(approval_ids, userId);
 
       // Categorize results
       const pending = results.filter(r => r.status === 'pending');
@@ -134,13 +134,13 @@ export default async function handler(
   }
 }
 
-function getMultipleStatuses(approvalIds: string[]): ApprovalStatusResult[] {
+async function getMultipleStatuses(approvalIds: string[], userId: string): Promise<ApprovalStatusResult[]> {
   const results: ApprovalStatusResult[] = [];
 
   for (const id of approvalIds) {
-    const approval = ApprovalService.getApproval(id);
+    const approval = await ApprovalService.getApproval(id);
     
-    if (approval) {
+    if (approval && approval.user_id === userId) {
       results.push({
         approval_id: approval.id,
         status: approval.status,

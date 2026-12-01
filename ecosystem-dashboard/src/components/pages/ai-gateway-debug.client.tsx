@@ -31,7 +31,7 @@ import {
   CheckCircle as CheckIcon,
   Error as ErrorIcon
 } from '@mui/icons-material';
-import { useAIGatewayClient } from '@/lib/ai-gateway-client-provider-safe';
+import { useAIGatewayClient } from '@/lib/ai-gateway-client-provider';
 import DashboardLayout from '@/components/layout/DashboardLayout';
 import { GlassPanel } from '@/components/ui/GlassPanel';
 
@@ -42,7 +42,6 @@ export default function AIGatewayDebugPage() {
   
   // Test AI Gateway client hook
   const {
-    client,
     isConnected,
     connectionState,
     models,

@@ -284,7 +284,7 @@ export default function ResearchTopicAnalyzer({
             colorScheme="purple"
             size="lg"
             leftIcon={<FiZap />}
-            onClick={onAnalyze}
+            onClick={() => onAnalyze()}
             mt={2}
           >
             Analyze Report

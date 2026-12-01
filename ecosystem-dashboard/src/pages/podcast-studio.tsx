@@ -43,6 +43,8 @@ export interface ResearchMaterial {
   // Fields required by ResearchHub/SourcesPanel
   source: string;
   wordCount: number;
+  word_count?: number;
+  pageCount?: number;
   metadata?: any; 
 }
 

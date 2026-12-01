@@ -127,7 +127,7 @@ export class TenantNeo4jManager {
           p.updated_at = datetime()
       RETURN p
     `;
-    return this.runQuery(query, person);
+    return (await this.runQuery(query, person)) !== false;
   }
   
   /**
@@ -242,7 +242,7 @@ export class TenantNeo4jManager {
           f.created_at = datetime()
       RETURN f
     `;
-    return this.runQuery(query, fact);
+    return (await this.runQuery(query, fact)) !== false;
   }
   
   /**

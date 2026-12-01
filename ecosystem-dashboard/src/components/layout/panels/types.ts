@@ -40,7 +40,9 @@ export type PanelContext =
   | 'admin-security'
   | 'admin-family'
   | 'openclaw-chat'
-  | 'default';
+  | 'nova-cache'
+  | 'default'
+  | 'child-research';
 
 export interface PanelMetadata {
   id: string;

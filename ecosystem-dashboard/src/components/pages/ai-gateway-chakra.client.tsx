@@ -66,7 +66,7 @@ import {
   WarningIcon,
   ChatIcon
 } from '@chakra-ui/icons';
-import { useDualPortAIGateway } from '@/lib/ai-gateway-dual-port-client';
+import { useAIGatewayClient } from '@/lib/ai-gateway-client-provider';
 import DashboardLayout from '@/components/layout/DashboardLayout';
 import { useSemanticToken } from '@/hooks/useSemanticToken';
 
@@ -95,14 +95,13 @@ export default function AIGatewayChakraPage() {
   } = useFallbackManagement();
 
   const {
-    client,
     isConnected,
     healthStatus: clientHealth,
     models: clientModels,
     refreshHealth,
     refreshModels,
     sendChatCompletion: createChatCompletion
-  } = useDualPortAIGateway();
+  } = useAIGatewayClient();
 
   useEffect(() => {
     refreshFallbackData();

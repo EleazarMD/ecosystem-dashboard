@@ -56,7 +56,7 @@ import {
   MinusIcon,
 } from '@chakra-ui/icons';
 import DashboardLayout from '@/components/layout/DashboardLayout';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/lib/auth/useAuth';
 import { useRouter } from 'next/router';
 import {
   SUBSCRIPTION_TIERS,

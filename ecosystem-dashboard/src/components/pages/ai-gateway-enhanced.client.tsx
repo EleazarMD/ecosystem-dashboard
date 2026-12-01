@@ -15,7 +15,7 @@ import {
   Chip,
   Alert,
   CircularProgress,
-  Grid,
+  GridLegacy as Grid,
   Tabs,
   Tab,
   Table,
@@ -169,7 +169,7 @@ const getStatusIcon = (status: string) => {
 
 // Main component
 export default function EnhancedAIGatewayDashboard() {
-  const { isConnected, healthStatus, models, error, checkHealth, loadModels } = useAIGatewayClient();
+  const { isConnected, healthStatus, models, error, refreshHealth, refreshModels } = useAIGatewayClient();
   
   // State
   const [tabValue, setTabValue] = useState(0);
@@ -185,8 +185,8 @@ export default function EnhancedAIGatewayDashboard() {
     setRefreshing(true);
     try {
       // Load real data from AI Gateway APIs
-      await checkHealth();
-      await loadModels();
+      await refreshHealth();
+      await refreshModels();
       
       // Load metrics data from APIs
       const [providersData, clientsData, interfacesData, metricsData] = await Promise.all([
@@ -206,7 +206,7 @@ export default function EnhancedAIGatewayDashboard() {
     } finally {
       setRefreshing(false);
     }
-  }, [checkHealth, loadModels]);
+  }, [refreshHealth, refreshModels]);
 
   // Auto-refresh effect
   useEffect(() => {
@@ -573,7 +573,7 @@ export default function EnhancedAIGatewayDashboard() {
         {/* Connection Status Alert */}
         {error && (
           <Alert severity="error" sx={{ mb: 3 }}>
-            Connection Error: {error.message}
+            Connection Error: {error}
           </Alert>
         )}
         

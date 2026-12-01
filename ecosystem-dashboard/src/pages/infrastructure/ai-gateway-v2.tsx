@@ -413,7 +413,7 @@ function EnhancedAIGatewayDashboardV2Content() {
                   </Td>
                   <Td>
                     <HStack spacing={1}>
-                      <Box as={getStatusIcon(trace.status)} boxSize={3} />
+                      <Box boxSize={3} display="inline-flex">{getStatusIcon(trace.status)}</Box>
                       <Badge colorScheme={getStatusColor(trace.status)} fontSize="xs">
                         {trace.status}
                       </Badge>

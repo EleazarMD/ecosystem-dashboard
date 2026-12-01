@@ -271,6 +271,8 @@ interface WorkspaceAIProps {
   searchScope?: 'current' | 'workspace' | 'all';
   contextSize?: number;
 
+  webSearchProvider?: 'perplexity' | 'perplexica';
+
   // Agent mode (optional - controlled from parent or internal state)
   useGoose?: boolean;
   onUseGooseChange?: (useGoose: boolean) => void;

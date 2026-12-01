@@ -7,6 +7,11 @@
  */
 
 import { renderHook, act } from '@testing-library/react';
+
+const flushUpdates = () =>
+  act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
 import { useAIGatewayBackend } from '../ai-gateway-backend-client';
 
 // Mock WebSocket
@@ -16,7 +21,7 @@ global.WebSocket = jest.fn().mockImplementation(() => ({
   send: jest.fn(),
   close: jest.fn(),
   readyState: WebSocket.OPEN
-}));
+})) as unknown as typeof WebSocket;
 
 // Mock fetch
 global.fetch = jest.fn();
@@ -64,9 +69,9 @@ describe('AI Gateway Backend Client', () => {
         json: () => Promise.resolve(mockProviders)
       });
 
-      const { result, waitForNextUpdate } = renderHook(() => useAIGatewayBackend());
+      const { result } = renderHook(() => useAIGatewayBackend());
       
-      await waitForNextUpdate();
+      await flushUpdates();
       
       expect(fetch).toHaveBeenCalledWith('http://localhost:8404/ai-inferencing/api/v1/providers');
       expect(result.current.providers).toEqual(mockProviders);
@@ -75,9 +80,9 @@ describe('AI Gateway Backend Client', () => {
     it('should handle API errors gracefully', async () => {
       (fetch as jest.Mock).mockRejectedValueOnce(new Error('Network error'));
 
-      const { result, waitForNextUpdate } = renderHook(() => useAIGatewayBackend());
+      const { result } = renderHook(() => useAIGatewayBackend());
       
-      await waitForNextUpdate();
+      await flushUpdates();
       
       expect(result.current.error).toBe('Network error');
       expect(result.current.isLoading).toBe(false);
@@ -193,7 +198,7 @@ describe('AI Gateway Backend Client', () => {
         readyState: WebSocket.OPEN
       };
 
-      (WebSocket as jest.Mock).mockImplementation(() => mockWs);
+      (WebSocket as unknown as jest.Mock).mockImplementation(() => mockWs);
 
       renderHook(() => useAIGatewayBackend());
 
@@ -212,7 +217,7 @@ describe('AI Gateway Backend Client', () => {
         readyState: WebSocket.CLOSED
       };
 
-      (WebSocket as jest.Mock).mockImplementation(() => mockWs);
+      (WebSocket as unknown as jest.Mock).mockImplementation(() => mockWs);
 
       renderHook(() => useAIGatewayBackend());
 

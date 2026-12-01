@@ -280,7 +280,7 @@ export function RelationPicker({
                   >
                     {/* Icon */}
                     <Text fontSize="16px" lineHeight="1">
-                      {typeof page.icon === 'object' && page.icon?.emoji ? page.icon.emoji : (page.icon || '📄')}
+                      {typeof page.icon === 'string' ? page.icon : ((page.icon as { emoji?: string } | null)?.emoji || '📄')}
                     </Text>
                     
                     {/* Title */}

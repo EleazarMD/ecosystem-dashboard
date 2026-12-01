@@ -5,7 +5,7 @@
  * Use this in components to get ownership info for data operations.
  */
 
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/lib/auth/useAuth';
 import { useMemo } from 'react';
 
 export interface ClientTenantContext {

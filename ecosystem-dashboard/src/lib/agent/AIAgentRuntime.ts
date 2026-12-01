@@ -177,7 +177,7 @@ export class AIAgentRuntime {
 
       // Initialize Agent Registration Service
       logger.info('[AIAgent] Initializing Agent Registration Service...');
-      initPromises.push(agentRegistrationService.initialize());
+      initPromises.push(agentRegistrationService.initialize().then(() => undefined));
 
       // Wait for all integrations to initialize
       await Promise.allSettled(initPromises);

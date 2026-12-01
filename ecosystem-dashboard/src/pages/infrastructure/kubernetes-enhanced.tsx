@@ -44,7 +44,7 @@ import {
 import { GlassPanel } from '@/components/ui/GlassPanel';
 import DashboardLayout from '@/components/layout/DashboardLayout';
 import { useSemanticToken } from '@/hooks/useSemanticToken';
-// import KubernetesMonitoringPanel from '@/components/infrastructure/kubernetes/KubernetesMonitoringPanel';
+import KubernetesMonitoringPanel from '@/components/infrastructure/kubernetes/KubernetesMonitoringPanel';
 // import EnhancedStatusCards from '@/components/infrastructure/kubernetes/EnhancedStatusCards';
 // import EnhancedServiceTable from '@/components/infrastructure/kubernetes/EnhancedServiceTable';
 

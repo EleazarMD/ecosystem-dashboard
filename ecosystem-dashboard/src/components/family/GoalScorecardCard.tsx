@@ -14,7 +14,7 @@ import {
   Tooltip, HStack as HStackRow,
 } from '@chakra-ui/react';
 import {
-  FiTarget, FiZap, FiEye, FiHeadphones, FiHand, FiBook,
+  FiTarget, FiZap, FiEye, FiHeadphones, FiMove, FiBook,
   FiClock, FiTrendingUp, FiActivity,
 } from 'react-icons/fi';
 
@@ -73,7 +73,7 @@ const STATUS_LABELS: Record<GoalMetric['status'], string> = {
 const MODALITY_ICONS: Record<string, React.ElementType> = {
   visual: FiEye,
   auditory: FiHeadphones,
-  kinesthetic: FiHand,
+  kinesthetic: FiMove,
   reading: FiBook,
   mixed: FiActivity,
 };

@@ -91,6 +91,11 @@ type Order = 'asc' | 'desc';
  * - Pagination
  * - Real-time updates using the AHIS client
  */
+const countEntries = (value: unknown): number =>
+  value && typeof value === 'object'
+    ? Array.isArray(value) ? value.length : Object.keys(value).length
+    : 0;
+
 const AgentManagement: React.FC = () => {
   // Get the Agent Registry client from context
   const { client, isConnected, lastEvent } = useAgentRegistry();
@@ -449,18 +454,10 @@ const AgentManagement: React.FC = () => {
                     <Td>{agent.platform}</Td>
                     <Td>{agent.version}</Td>
                     <Td isNumeric>
-                      {agent.capabilities && typeof agent.capabilities === 'object'
-                        ? Array.isArray(agent.capabilities)
-                          ? agent.capabilities.length
-                          : Object.keys(agent.capabilities).length
-                        : 0}
+                      {countEntries(agent.capabilities)}
                     </Td>
                     <Td isNumeric>
-                      {agent.endpoints && typeof agent.endpoints === 'object'
-                        ? Array.isArray(agent.endpoints)
-                          ? agent.endpoints.length
-                          : Object.keys(agent.endpoints).length
-                        : 0}
+                      {countEntries(agent.endpoints)}
                     </Td>
                     <Td>{formatDate(agent.lastHeartbeat)}</Td>
                     <Td textAlign="center">

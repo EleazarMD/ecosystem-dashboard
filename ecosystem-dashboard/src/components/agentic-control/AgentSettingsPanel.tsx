@@ -82,6 +82,10 @@ interface AgentConfiguration {
   tools: string[];
   subAgents: string[];
   a2aConfig?: A2AConfiguration;
+  provider?: string;
+  behaviorGuidelines?: string;
+  constraints?: string;
+  roleDefinition?: string;
 }
 
 interface AgentSettingsPanelProps {

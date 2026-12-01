@@ -15,8 +15,8 @@ import {
   useToast,
   Tooltip,
   Circle,
-  keyframes,
 } from '@chakra-ui/react';
+import { keyframes } from '@emotion/react';
 import { FiMic, FiMicOff, FiVolume2, FiVolumeX, FiSquare } from 'react-icons/fi';
 import { useSemanticToken } from '@/hooks/useSemanticToken';
 

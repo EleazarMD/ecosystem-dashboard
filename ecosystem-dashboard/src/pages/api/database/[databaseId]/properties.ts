@@ -21,8 +21,9 @@ export default async function handler(
             }
 
             // Validate type
-            const validTypes: PropertyType[] = ['text', 'number', 'select', 'multi_select', 'date', 'person', 'checkbox', 'url', 'email', 'phone', 'formula', 'relation', 'rollup', 'created_time', 'created_by', 'last_edited_time', 'last_edited_by'];
-            if (!validTypes.includes(type as PropertyType)) {
+            // 'text', 'person' and 'phone' are the values the table's add-column form sends.
+            const validTypes: readonly string[] = ['text', 'rich_text', 'number', 'select', 'multi_select', 'date', 'person', 'people', 'checkbox', 'url', 'email', 'phone', 'phone_number', 'formula', 'relation', 'rollup', 'created_time', 'created_by', 'last_edited_time', 'last_edited_by'];
+            if (!validTypes.includes(type)) {
                 return res.status(400).json({ error: `Invalid property type: ${type}` });
             }
 
