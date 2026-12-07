@@ -6,6 +6,7 @@
  */
 
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
+import { fetchDecision, type ReportDecisionEvent } from '@/lib/approval-decision-events';
 import type {
   ApprovalRequest,
   ApprovalSummary,
@@ -27,10 +28,10 @@ interface ApprovalContextValue {
   // Actions
   fetchPendingApprovals: () => Promise<void>;
   getApprovalDetail: (id: string) => Promise<ApprovalRequest | null>;
-  approveAction: (id: string) => Promise<boolean>;
-  rejectAction: (id: string, reason?: string) => Promise<boolean>;
-  batchApprove: (ids: string[]) => Promise<boolean>;
-  batchReject: (ids: string[], reason?: string) => Promise<boolean>;
+  approveAction: (id: string, report: ReportDecisionEvent) => Promise<boolean>;
+  rejectAction: (id: string, report: ReportDecisionEvent, reason?: string) => Promise<boolean>;
+  batchApprove: (ids: string[], report: ReportDecisionEvent) => Promise<boolean>;
+  batchReject: (ids: string[], report: ReportDecisionEvent, reason?: string) => Promise<boolean>;
   updateSettings: (settings: Partial<ApprovalSettings>) => Promise<boolean>;
   refreshStats: () => Promise<void>;
   
@@ -150,13 +151,13 @@ export function ApprovalProvider({ children, userId = 'default-user' }: Approval
   }, []);
   
   // Approve an action
-  const approveAction = useCallback(async (id: string): Promise<boolean> => {
+  const approveAction = useCallback(async (id: string, report: ReportDecisionEvent): Promise<boolean> => {
     try {
-      const response = await fetch(`/api/approvals/${id}/approve`, {
+      const response = await fetchDecision(`/api/approvals/${id}/approve`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ user_id: userId }),
-      });
+      }, report);
       
       if (!response.ok) {
         throw new Error('Failed to approve action');
@@ -173,13 +174,13 @@ export function ApprovalProvider({ children, userId = 'default-user' }: Approval
   }, [userId]);
   
   // Reject an action
-  const rejectAction = useCallback(async (id: string, reason?: string): Promise<boolean> => {
+  const rejectAction = useCallback(async (id: string, report: ReportDecisionEvent, reason?: string): Promise<boolean> => {
     try {
-      const response = await fetch(`/api/approvals/${id}/reject`, {
+      const response = await fetchDecision(`/api/approvals/${id}/reject`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ user_id: userId, reason }),
-      });
+      }, report);
       
       if (!response.ok) {
         throw new Error('Failed to reject action');
@@ -196,13 +197,13 @@ export function ApprovalProvider({ children, userId = 'default-user' }: Approval
   }, [userId]);
   
   // Batch approve
-  const batchApprove = useCallback(async (ids: string[]): Promise<boolean> => {
+  const batchApprove = useCallback(async (ids: string[], report: ReportDecisionEvent): Promise<boolean> => {
     try {
-      const response = await fetch('/api/approvals/batch', {
+      const response = await fetchDecision('/api/approvals/batch', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ids, action: 'approve', user_id: userId }),
-      });
+      }, report);
       
       if (!response.ok) {
         throw new Error('Failed to batch approve');
@@ -219,13 +220,13 @@ export function ApprovalProvider({ children, userId = 'default-user' }: Approval
   }, [userId]);
   
   // Batch reject
-  const batchReject = useCallback(async (ids: string[], reason?: string): Promise<boolean> => {
+  const batchReject = useCallback(async (ids: string[], report: ReportDecisionEvent, reason?: string): Promise<boolean> => {
     try {
-      const response = await fetch('/api/approvals/batch', {
+      const response = await fetchDecision('/api/approvals/batch', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ids, action: 'reject', reason, user_id: userId }),
-      });
+      }, report);
       
       if (!response.ok) {
         throw new Error('Failed to batch reject');

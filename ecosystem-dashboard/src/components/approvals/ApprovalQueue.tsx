@@ -47,6 +47,7 @@ import {
   FiSave,
 } from 'react-icons/fi';
 import { useApproval } from '@/contexts/ApprovalContext';
+import { decisionReporter, type ReportDecisionEvent } from '@/lib/approval-decision-events';
 import { ApprovalCard } from './ApprovalCard';
 import { useSemanticToken } from '@/hooks/useSemanticToken';
 import type { ApprovalSummary, ApprovalRequest, ApprovalPriority } from '@/types/approval';
@@ -392,8 +393,8 @@ export function ApprovalQueue({}: ApprovalQueueProps) {
   }, [expandedId, detailedApprovals, getApprovalDetail]);
   
   // Approve handler
-  const handleApprove = useCallback(async (id: string) => {
-    const success = await approveAction(id);
+  const handleApprove = useCallback(async (id: string, report: ReportDecisionEvent) => {
+    const success = await approveAction(id, report);
     if (success) {
       toast({
         title: 'Action approved',
@@ -418,8 +419,8 @@ export function ApprovalQueue({}: ApprovalQueueProps) {
   }, [approveAction, toast]);
   
   // Reject handler
-  const handleReject = useCallback(async (id: string, reason?: string) => {
-    const success = await rejectAction(id, reason);
+  const handleReject = useCallback(async (id: string, report: ReportDecisionEvent) => {
+    const success = await rejectAction(id, report);
     if (success) {
       toast({
         title: 'Action rejected',
@@ -455,11 +456,15 @@ export function ApprovalQueue({}: ApprovalQueueProps) {
       .map(normalizePcgSelectionId);
     const regularIds = ids.filter(id => !isPcgSelectionId(id));
     
+    const report = decisionReporter(regularIds.map(id => ({
+      id, action_type: pendingApprovals.find(approval => approval.id === id)?.action_type ?? 'unknown',
+    })), 'approve', 'batch');
+    report({ stage: 'click' });
     let allSuccess = true;
     
     // Handle regular approvals
     if (regularIds.length > 0) {
-      const success = await batchApprove(regularIds);
+      const success = await batchApprove(regularIds, report);
       if (!success) allSuccess = false;
     }
     
@@ -498,7 +503,8 @@ export function ApprovalQueue({}: ApprovalQueueProps) {
         isClosable: true,
       });
     }
-  }, [selectedIds, batchApprove, toast, fetchPcgObservations]);
+    report({ stage: 'ui', outcome: allSuccess ? 'success' : 'failure' });
+  }, [selectedIds, pendingApprovals, batchApprove, toast, fetchPcgObservations]);
   
   // Batch reject
   const handleBatchReject = useCallback(async () => {
@@ -512,11 +518,15 @@ export function ApprovalQueue({}: ApprovalQueueProps) {
       .map(normalizePcgSelectionId);
     const regularIds = ids.filter(id => !isPcgSelectionId(id));
     
+    const report = decisionReporter(regularIds.map(id => ({
+      id, action_type: pendingApprovals.find(approval => approval.id === id)?.action_type ?? 'unknown',
+    })), 'reject', 'batch');
+    report({ stage: 'click' });
     let allSuccess = true;
     
     // Handle regular approvals
     if (regularIds.length > 0) {
-      const success = await batchReject(regularIds);
+      const success = await batchReject(regularIds, report);
       if (!success) allSuccess = false;
     }
     
@@ -555,7 +565,8 @@ export function ApprovalQueue({}: ApprovalQueueProps) {
         isClosable: true,
       });
     }
-  }, [selectedIds, batchReject, toast, fetchPcgObservations]);
+    report({ stage: 'ui', outcome: allSuccess ? 'success' : 'failure' });
+  }, [selectedIds, pendingApprovals, batchReject, toast, fetchPcgObservations]);
   
   // Toggle selection
   const toggleSelection = (id: string) => {
