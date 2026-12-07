@@ -71,7 +71,7 @@ const CATEGORY_CONFIG: Record<ApprovalCategory, {
   email: { 
     label: 'Email', 
     icon: FiMail, 
-    actionTypes: ['email_draft_create', 'email_send', 'email_reply', 'email_forward'] 
+    actionTypes: ['create_email_draft', 'update_email_draft', 'email_draft_create', 'email_send', 'email_reply', 'email_forward']
   },
   calendar: { 
     label: 'Calendar', 
@@ -397,7 +397,6 @@ export function ApprovalQueue({}: ApprovalQueueProps) {
     if (success) {
       toast({
         title: 'Action approved',
-        description: 'The action has been executed.',
         status: 'success',
         duration: 3000,
         isClosable: true,
@@ -415,6 +414,7 @@ export function ApprovalQueue({}: ApprovalQueueProps) {
         isClosable: true,
       });
     }
+    return success;
   }, [approveAction, toast]);
   
   // Reject handler
@@ -440,6 +440,7 @@ export function ApprovalQueue({}: ApprovalQueueProps) {
         isClosable: true,
       });
     }
+    return success;
   }, [rejectAction, toast]);
   
   // Batch approve

@@ -72,8 +72,8 @@ const triggerHaptic = (style: 'light' | 'medium' | 'heavy' | 'success' | 'error'
 
 interface ApprovalCardProps {
   approval: ApprovalSummary;
-  onApprove: (id: string) => Promise<void>;
-  onReject: (id: string, reason?: string) => Promise<void>;
+  onApprove: (id: string) => Promise<boolean>;
+  onReject: (id: string, reason?: string) => Promise<boolean>;
   onViewDetails?: (id: string) => void;
   isExpanded?: boolean;
   detailedApproval?: ApprovalRequest | null;
@@ -143,25 +143,19 @@ export function ApprovalCard({
   
   const ActionIcon = ACTION_ICONS[approval.action_type] || FiMessageSquare;
   
-  const handleApprove = useCallback(async () => {
+  const handleDecision = useCallback(async (decide: (id: string) => Promise<boolean>) => {
     setIsProcessing(true);
-    triggerHaptic('success');
     try {
-      await onApprove(approval.id);
+      const success = await decide(approval.id);
+      triggerHaptic(success ? 'success' : 'error');
+      if (success) onClose();
     } finally {
       setIsProcessing(false);
     }
-  }, [approval.id, onApprove]);
-  
-  const handleReject = useCallback(async () => {
-    setIsProcessing(true);
-    triggerHaptic('error');
-    try {
-      await onReject(approval.id);
-    } finally {
-      setIsProcessing(false);
-    }
-  }, [approval.id, onReject]);
+  }, [approval.id, onClose]);
+
+  const handleApprove = useCallback(() => handleDecision(onApprove), [handleDecision, onApprove]);
+  const handleReject = useCallback(() => handleDecision(onReject), [handleDecision, onReject]);
   
   const handleDragEnd = useCallback(async (_: any, info: PanInfo) => {
     const threshold = 80;
@@ -169,12 +163,10 @@ export function ApprovalCard({
     if (info.offset.x > threshold) {
       // Swiped right = approve
       setSwipeDirection('right');
-      triggerHaptic('success');
       await handleApprove();
     } else if (info.offset.x < -threshold) {
       // Swiped left = reject
       setSwipeDirection('left');
-      triggerHaptic('error');
       await handleReject();
     } else {
       // Light haptic when releasing without action
@@ -193,7 +185,7 @@ export function ApprovalCard({
   return (
     <MotionBox
       style={{ background, x }}
-      drag="x"
+      drag={isProcessing ? false : 'x'}
       dragConstraints={{ left: 0, right: 0 }}
       dragElastic={0.15}
       onDragEnd={handleDragEnd}
@@ -263,6 +255,7 @@ export function ApprovalCard({
               alignItems="center"
               justifyContent="center"
               onClick={handleReject}
+              disabled={isProcessing}
               cursor="pointer"
               _hover={{ bg: 'red.100' }}
               transition="all 0.15s"
@@ -280,6 +273,7 @@ export function ApprovalCard({
               alignItems="center"
               justifyContent="center"
               onClick={handleApprove}
+              disabled={isProcessing}
               cursor="pointer"
               _hover={{ bg: 'green.100' }}
               transition="all 0.15s"
@@ -639,7 +633,8 @@ export function ApprovalCard({
                   borderRadius="lg"
                   border="1px solid"
                   borderColor="rgba(254, 178, 178, 0.4)"
-                  onClick={() => { handleReject(); onClose(); }}
+                  onClick={handleReject}
+                  disabled={isProcessing}
                   cursor="pointer"
                   _hover={{ bg: 'rgba(254, 215, 215, 0.8)' }}
                   transition="all 0.15s"
@@ -658,7 +653,8 @@ export function ApprovalCard({
                   borderRadius="lg"
                   border="1px solid"
                   borderColor="rgba(154, 230, 180, 0.4)"
-                  onClick={() => { handleApprove(); onClose(); }}
+                  onClick={handleApprove}
+                  disabled={isProcessing}
                   cursor="pointer"
                   _hover={{ bg: 'rgba(198, 246, 213, 0.8)' }}
                   transition="all 0.15s"
