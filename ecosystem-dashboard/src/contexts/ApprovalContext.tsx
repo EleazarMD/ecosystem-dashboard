@@ -56,17 +56,18 @@ export function useApprovalSafe() {
 
 interface ApprovalProviderProps {
   children: React.ReactNode;
-  userId?: string;
+  userId: string;
+  requireFamilyAccount?: boolean;
 }
 
-export function ApprovalProvider({ children, userId = 'default-user' }: ApprovalProviderProps) {
+export function ApprovalProvider({ children, userId, requireFamilyAccount = true }: ApprovalProviderProps) {
   const [pendingApprovals, setPendingApprovals] = useState<ApprovalSummary[]>([]);
   const [stats, setStats] = useState<ApprovalStats | null>(null);
   const [settings, setSettings] = useState<ApprovalSettings | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isConnected, setIsConnected] = useState(false);
-  const [isApprovalUser, setIsApprovalUser] = useState<boolean | null>(null);
+  const [isApprovalUser, setIsApprovalUser] = useState<boolean | null>(requireFamilyAccount ? null : true);
   
   const wsRef = useRef<WebSocket | null>(null);
   const reconnectTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -110,7 +111,7 @@ export function ApprovalProvider({ children, userId = 'default-user' }: Approval
     
     try {
       setIsLoading(true);
-      const response = await fetch(`/api/approvals?status=pending&user_id=${userId}`);
+      const response = await fetch(`/api/approvals?status=pending&user_id=${encodeURIComponent(userId)}`);
       
       if (!response.ok) {
         // Silently fail if endpoint doesn't exist (404) or user doesn't have access (403)
@@ -272,7 +273,7 @@ export function ApprovalProvider({ children, userId = 'default-user' }: Approval
     }
     
     try {
-      const response = await fetch(`/api/approvals/stats?user_id=${userId}`);
+      const response = await fetch(`/api/approvals/stats?user_id=${encodeURIComponent(userId)}`);
       
       if (!response.ok) {
         // Silently fail if endpoint doesn't exist
@@ -294,7 +295,7 @@ export function ApprovalProvider({ children, userId = 'default-user' }: Approval
     if (typeof window === 'undefined') return;
     
     const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const wsUrl = `${wsProtocol}//${window.location.host}/api/approvals/ws?user_id=${userId}`;
+    const wsUrl = `${wsProtocol}//${window.location.host}/api/approvals/ws?user_id=${encodeURIComponent(userId)}`;
     
     try {
       wsRef.current = new WebSocket(wsUrl);
@@ -384,8 +385,8 @@ export function ApprovalProvider({ children, userId = 'default-user' }: Approval
   
   // Initialize on mount - check if user needs approval system first
   useEffect(() => {
-    checkApprovalNeeded();
-  }, [checkApprovalNeeded]);
+    if (requireFamilyAccount) checkApprovalNeeded();
+  }, [requireFamilyAccount, checkApprovalNeeded]);
   
   // Initialize approval system only if needed
   useEffect(() => {
@@ -397,7 +398,7 @@ export function ApprovalProvider({ children, userId = 'default-user' }: Approval
     refreshStats();
     
     // Fetch settings
-    fetch(`/api/approvals/settings?user_id=${userId}`)
+    fetch(`/api/approvals/settings?user_id=${encodeURIComponent(userId)}`)
       .then(res => res.ok ? res.json() : null)
       .then(data => data && setSettings(data.settings))
       .catch(console.error);

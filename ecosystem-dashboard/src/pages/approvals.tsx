@@ -8,7 +8,9 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
+import { getServerSession } from 'next-auth';
 import {
   Box,
   IconButton,
@@ -24,6 +26,7 @@ import { ApprovalProvider, useApprovalSafe } from '@/contexts/ApprovalContext';
 import { ApprovalQueue } from '@/components/approvals';
 import DashboardLayout from '@/components/layout/DashboardLayout';
 import { useSemanticToken } from '@/hooks/useSemanticToken';
+import { authOptions } from './api/auth/[...nextauth]';
 
 // Minimalist header for approvals
 function ApprovalsHeader({ 
@@ -112,7 +115,7 @@ function ApprovalsContent() {
   );
 }
 
-export default function ApprovalsPage() {
+export default function ApprovalsPage({ userId }: { userId: string }) {
   const [mounted, setMounted] = useState(false);
   
   useEffect(() => {
@@ -133,10 +136,21 @@ export default function ApprovalsPage() {
       </Head>
       
       <DashboardLayout>
-        <ApprovalProvider userId="eleazar">
+        <ApprovalProvider key={userId} userId={userId} requireFamilyAccount={false}>
           {mounted && <ApprovalsContent />}
         </ApprovalProvider>
       </DashboardLayout>
     </>
   );
 }
+
+export const getServerSideProps: GetServerSideProps<{ userId: string }> = async ({ req, res }) => {
+  const session = await getServerSession(req, res, authOptions);
+  if (!session?.user?.id) {
+    return {
+      redirect: { destination: '/auth/signin?callbackUrl=/approvals', permanent: false },
+    };
+  }
+
+  return { props: { userId: session.user.id } };
+};

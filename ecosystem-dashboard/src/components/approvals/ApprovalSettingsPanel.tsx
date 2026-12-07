@@ -7,6 +7,7 @@
 
 import React from 'react';
 import { Box } from '@chakra-ui/react';
+import { useSession } from 'next-auth/react';
 import { ApprovalProvider } from '@/contexts/ApprovalContext';
 import { ApprovalSettings } from './ApprovalSettings';
 
@@ -15,9 +16,13 @@ interface ApprovalSettingsPanelProps {
 }
 
 export function ApprovalSettingsPanel({ onClose }: ApprovalSettingsPanelProps) {
+  const { data: session } = useSession();
+  const userId = session?.user?.id;
+  if (!userId) return null;
+
   return (
     <Box h="100%" overflow="hidden">
-      <ApprovalProvider userId="eleazar">
+      <ApprovalProvider key={userId} userId={userId}>
         <ApprovalSettings onClose={onClose} />
       </ApprovalProvider>
     </Box>
