@@ -21,6 +21,7 @@ import {
   useDisclosure,
 } from '@chakra-ui/react';
 import { useSemanticToken } from '@/hooks/useSemanticToken';
+import { decisionReporter, reportDecisionError, type Decision, type DecisionSurface, type ReportDecisionEvent } from '@/lib/approval-decision-events';
 import { motion, PanInfo, useMotionValue, useTransform } from 'framer-motion';
 import {
   FiCheck,
@@ -72,8 +73,8 @@ const triggerHaptic = (style: 'light' | 'medium' | 'heavy' | 'success' | 'error'
 
 interface ApprovalCardProps {
   approval: ApprovalSummary;
-  onApprove: (id: string) => Promise<boolean>;
-  onReject: (id: string, reason?: string) => Promise<boolean>;
+  onApprove: (id: string, report: ReportDecisionEvent) => Promise<boolean>;
+  onReject: (id: string, report: ReportDecisionEvent) => Promise<boolean>;
   onViewDetails?: (id: string) => void;
   isExpanded?: boolean;
   detailedApproval?: ApprovalRequest | null;
@@ -143,19 +144,32 @@ export function ApprovalCard({
   
   const ActionIcon = ACTION_ICONS[approval.action_type] || FiMessageSquare;
   
-  const handleDecision = useCallback(async (decide: (id: string) => Promise<boolean>) => {
+  const handleDecision = useCallback(async (decision: Decision, surface: DecisionSurface) => {
+    const report = decisionReporter([approval], decision, surface);
+    report({ stage: 'click' });
     setIsProcessing(true);
     try {
-      const success = await decide(approval.id);
+      const decide = decision === 'approve' ? onApprove : onReject;
+      const success = await decide(approval.id, report);
       triggerHaptic(success ? 'success' : 'error');
       if (success) onClose();
+      report({ stage: 'ui', outcome: success ? 'success' : 'failure' });
+    } catch (error) {
+      reportDecisionError(report, error);
+      report({ stage: 'ui', outcome: 'failure' });
+      throw error;
     } finally {
       setIsProcessing(false);
     }
-  }, [approval.id, onClose]);
+  }, [approval, onApprove, onReject, onClose]);
 
-  const handleApprove = useCallback(() => handleDecision(onApprove), [handleDecision, onApprove]);
-  const handleReject = useCallback(() => handleDecision(onReject), [handleDecision, onReject]);
+  const reportBlockedPointer = (event: React.PointerEvent, surface: 'card' | 'detail') => {
+    if (!isProcessing || !(event.target instanceof Element)) return;
+    const decision = event.target.closest('button[data-decision]')?.getAttribute('data-decision');
+    if (decision === 'approve' || decision === 'reject') {
+      decisionReporter([approval], decision, surface)({ stage: 'bail', reason: 'processing' });
+    }
+  };
   
   const handleDragEnd = useCallback(async (_: any, info: PanInfo) => {
     const threshold = 80;
@@ -163,17 +177,17 @@ export function ApprovalCard({
     if (info.offset.x > threshold) {
       // Swiped right = approve
       setSwipeDirection('right');
-      await handleApprove();
+      await handleDecision('approve', 'swipe');
     } else if (info.offset.x < -threshold) {
       // Swiped left = reject
       setSwipeDirection('left');
-      await handleReject();
+      await handleDecision('reject', 'swipe');
     } else {
       // Light haptic when releasing without action
       triggerHaptic('light');
     }
     setSwipeDirection(null);
-  }, [handleApprove, handleReject]);
+  }, [handleDecision]);
   
   // Time until expiry
   const expiresAt = approval.expires_at ? new Date(approval.expires_at) : null;
@@ -244,7 +258,7 @@ export function ApprovalCard({
           </VStack>
           
           {/* Right: Actions */}
-          <HStack spacing={1} flexShrink={0} onClick={e => e.stopPropagation()}>
+          <HStack spacing={1} flexShrink={0} onClick={e => e.stopPropagation()} onPointerDownCapture={e => reportBlockedPointer(e, 'card')}>
             <Box
               as="button"
               w="32px"
@@ -254,7 +268,8 @@ export function ApprovalCard({
               display="flex"
               alignItems="center"
               justifyContent="center"
-              onClick={handleReject}
+              data-decision="reject"
+              onClick={() => handleDecision('reject', 'card')}
               disabled={isProcessing}
               cursor="pointer"
               _hover={{ bg: 'red.100' }}
@@ -272,7 +287,8 @@ export function ApprovalCard({
               display="flex"
               alignItems="center"
               justifyContent="center"
-              onClick={handleApprove}
+              data-decision="approve"
+              onClick={() => handleDecision('approve', 'card')}
               disabled={isProcessing}
               cursor="pointer"
               _hover={{ bg: 'green.100' }}
@@ -620,7 +636,7 @@ export function ApprovalCard({
               )}
               
               {/* Action buttons in modal */}
-              <HStack spacing={3} pt={4}>
+              <HStack spacing={3} pt={4} onPointerDownCapture={e => reportBlockedPointer(e, 'detail')}>
                 <Box
                   as="button"
                   flex={1}
@@ -633,7 +649,8 @@ export function ApprovalCard({
                   borderRadius="lg"
                   border="1px solid"
                   borderColor="rgba(254, 178, 178, 0.4)"
-                  onClick={handleReject}
+                  data-decision="reject"
+                  onClick={() => handleDecision('reject', 'detail')}
                   disabled={isProcessing}
                   cursor="pointer"
                   _hover={{ bg: 'rgba(254, 215, 215, 0.8)' }}
@@ -653,7 +670,8 @@ export function ApprovalCard({
                   borderRadius="lg"
                   border="1px solid"
                   borderColor="rgba(154, 230, 180, 0.4)"
-                  onClick={handleApprove}
+                  data-decision="approve"
+                  onClick={() => handleDecision('approve', 'detail')}
                   disabled={isProcessing}
                   cursor="pointer"
                   _hover={{ bg: 'rgba(198, 246, 213, 0.8)' }}
